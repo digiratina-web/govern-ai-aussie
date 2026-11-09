@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import IndustryIcon from '../../components/IndustryIcon.astro';
+import { INDUSTRIES, FAQ_INDUSTRIES } from '../../data/site';
+
+const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const base = site.toString().replace(/\/$/, '');
+const orgId = `${base}/#organization`;
+const pageUrl = new URL('/industries/', site).toString();
+const schema = [
+  {
+    '@type': 'ItemList',
+    name: 'Industries we support with AI governance',
+    itemListElement: INDUSTRIES.map((ind, i) => ({ '@type': 'ListItem', position: i + 1, name: ind.name, url: `${pageUrl}#${ind.id}` })),
+  },
+  ...INDUSTRIES.map((ind) => ({
+    '@type': 'Service',
+    '@id': `${pageUrl}#${ind.id}-service`,
+    name: `AI governance for ${ind.name.toLowerCase()}`,
+    serviceType: 'AI governance consulting',
+    description: ind.intro,
+    provider: { '@id': orgId },
+    areaServed: { '@type': 'Country', name: 'Australia' },
+    audience: { '@type': 'BusinessAudience', name: ind.name },
+    url: `${pageUrl}#${ind.id}`,
+  })),
+];
+---
+<Base
+  title="AI Governance by Industry in Australia | Govern AI Aussie"
+  description="How automated decisions affect Australian financial services, healthcare, HR and retail, and how to prepare for the December 2026 privacy changes."
+  schema={schema}>
+  <PageHero
+    eyebrow="Industries"
+    title="AI governance for high-impact industries"
+    lead="Automated decisions about credit, healthcare, employment and customers carry the greatest risk and attract the most scrutiny. This page explains how the December 2026 privacy changes and broader AI governance expectations may apply in your sector.">
+    <nav class="ind-jump" aria-label="Jump to industry">
+      {INDUSTRIES.map((ind) => (
+        <a href={`#${ind.id}`}><IndustryIcon name={ind.icon} size={18} /> {ind.name}</a>
+      ))}
+    </nav>
+  </PageHero>
+
+  <section class="section tight intro-band">
+    <div class="wrap intro-grid">
+      <div data-reveal>
+        <span class="overline">Why your industry matters</span>
+        <h2>The same law applies differently in each sector</h2>
+      </div>
+      <div data-reveal style="--d:100ms">
+        <p>From <strong>10 December 2026</strong>, organisations covered by the Privacy Act will need to explain in their privacy policies when computer programs make, or substantially and directly support, decisions that could significantly affect individuals using their personal information.</p>
+        <p>Whether this applies, and what good governance looks like, depends on your industry, the decisions you automate and the data you use. The sectors below are where AI most often affects people in significant ways.</p>
+      </div>
+    </div>
+  </section>
+
+  {INDUSTRIES.map((ind, i) => (
+    <section class={`section ind${i % 2 ? ' alt' : ''}`} id={ind.id} aria-labelledby={`${ind.id}-h`}>
+      <div class="wrap">
+        <div class="ind-heading-row">
+        <div class="ind-head" data-reveal>
+          <div class="ind-icon"><IndustryIcon name={ind.icon} size={30} /></div>
+          <div>
+            <span class="overline">{String(i + 1).padStart(2, '0')} / {String(INDUSTRIES.length).padStart(2, '0')}</span>
+            <h2 id={`${ind.id}-h`}>{ind.name}</h2>
+          </div>
+        </div>
+        <p class="lead ind-intro" data-reveal>{ind.intro}</p>
+        </div>
+        <div class="ind-cols">
+          <div class="tile ind-card" data-reveal>
+            <h3>AI decisions to look at</h3>
+            <ul class="ind-list">{ind.decisions.map((d) => <li>{d}</li>)}</ul>
+          </div>
+          <div class="tile ind-card" data-reveal style="--d:90ms">
+            <h3>Key considerations</h3>
+            <ul class="ind-list">{ind.considerations.map((d) => <li>{d}</li>)}</ul>
+          </div>
+          <div class="tile ind-card help" data-reveal style="--d:180ms">
+            <h3>How we help</h3>
+            <ul class="ind-list check">{ind.help.map((d) => <li>{d}</li>)}</ul>
+            <a class="btn" href="/contact/">Discuss your requirements <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="ind-faq-h">
+    <div class="wrap prose wide-section">
+      <span class="eyebrow">Industry questions</span>
+      <h2 id="ind-faq-h">Common questions by sector</h2>
+      <Faq items={FAQ_INDUSTRIES} />
+      <div class="callout warn">This page is general information, not legal advice. Industry-specific laws, standards and regulator guidance change; confirm how they apply to your organisation with qualified Australian advisers.</div>
+    </div>
+  </section>
+
+  <section class="band on-dark">
+    <div class="wrap" data-reveal>
+      <div><span class="overline">Next steps</span><h2>Not sure which of your decisions are in scope?</h2><p>Use our free scope check, or tell us about your organisation and we will suggest a practical first step.</p></div>
+      <div class="actions" style="margin:0">
+        <a class="btn mint" href="/contact/">Talk to us <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="/automated-decision-scope-check/">Free scope check <span class="arr right" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  /* Keep the hero readable and use the available width for the actual content. */
+  :global(.pagehero .wrap) { max-width: var(--wrap-max); }
+  :global(.pagehero h1) { max-width: 26ch; }
+  :global(.pagehero p) { max-width: 94ch; }
+  .ind-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .ind-jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border-radius: 999px; border: 1px solid #5fe7d455; background: #ffffff0d; color: #e8fff8; font-weight: 700; font-size: 14px; font-family: var(--font-head); transition: background .2s, color .2s, transform .25s var(--ease); }
+  .ind-jump a:hover { background: var(--mint); color: var(--deep); transform: translateY(-2px); }
+  .intro-band { background: #e9faf6; border-bottom: 1px solid #cfeee7; }
+  .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .intro-grid h2 { margin: 0; font-size: var(--fs-h2-sm); max-width: 20ch; }
+  .intro-grid p { color: #3b5b67; max-width: 100%; }
+  .intro-grid p:last-child { margin: 0; }
+  .ind { scroll-margin-top: var(--header-h); }
+  .ind-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+  .ind-head h2 { margin: 0; }
+  .ind-head .overline { margin-bottom: 6px; }
+  .ind-icon { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--teal-btn); color: #fff; box-shadow: 0 12px 24px #0a75702e; }
+  /* Industry heading and introduction form one compact editorial block.
+     Avoid the previous narrow lead width and the large unused right column. */
+  .ind-heading-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 24px; width: 100%; max-width: none; }
+  .ind-intro { width: 100%; max-width: none; margin: 0; text-wrap: pretty; }
+  .ind-head { margin-bottom: 0; }
+  .ind-cols { align-items: stretch; }
+  .ind-card { min-height: 0; }
+  .ind-card.help .btn { margin-top: auto; }
+  /* Industry sections are intentionally denser than generic marketing sections. */
+  section.ind { padding-top: clamp(36px, 3.4vw, 58px); padding-bottom: clamp(40px, 3.8vw, 66px); }
+  section.ind .ind-card { padding: clamp(20px, 2vw, 28px); }
+  section.ind .ind-list { margin-bottom: 16px; }
+  @media (min-width: 1200px) {
+    .ind-heading-row { max-width: none; grid-template-columns: minmax(0, 1fr); }
+    .ind-intro { width: 100%; max-width: none; }
+  }
+  .ind-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .ind-card { display: flex; flex-direction: column; padding: var(--card-pad); }
+  .ind-card h3 { font-size: var(--fs-h4); margin-bottom: 14px; }
+  .ind-card.help { background: linear-gradient(180deg, #f2fbf9, #fff 60%); border-color: #9fd8d2; }
+  .ind-card .btn { margin-top: auto; align-self: stretch; }
+  .ind-list { list-style: none; padding: 0; margin: 0 0 20px; }
+  .ind-list li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
+  .ind-list li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--teal); transform: rotate(45deg); }
+  .ind-list.check li::before { content: '✓'; transform: none; background: none; width: auto; height: auto; top: 0; left: 0; color: var(--teal-ink); font-weight: 800; }
+  @media (max-width: 1100px) { .ind-cols { grid-template-columns: 1fr 1fr; } .ind-card.help { grid-column: 1 / -1; } .ind-card.help .btn { align-self: flex-start; } }
+  @media (max-width: 760px) { .intro-grid { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 650px) {
+    .ind-cols { grid-template-columns: 1fr; }
+    section.ind { padding-top: 38px; padding-bottom: 42px; }
+    .ind-heading-row { gap: 12px; margin-bottom: 20px; }
+    .ind-intro { font-size: 1rem; line-height: 1.6; }
+    .ind-icon { width: 52px; height: 52px; border-radius: 15px; }
+    .ind-card .btn { width: 100%; }
+    .ind-jump a { font-size: var(--fs-xs); padding: 8px 13px; }
+  }
+</style>

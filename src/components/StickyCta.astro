@@ -1,0 +1,42 @@
+---
+// Mobile-only bottom action bar. Appears after scrolling, hides near the footer.
+const path = Astro.url.pathname;
+const hide = path.startsWith('/contact');
+---
+{!hide && (
+  <div class="sticky-cta" id="sticky-cta" aria-label="Quick actions">
+    <a class="btn secondary" href="/automated-decision-scope-check/">Free check</a>
+    <a class="btn" href="/contact/">Talk to us <span class="arr" aria-hidden="true">↗</span></a>
+  </div>
+)}
+
+<script>
+  const bar = document.getElementById('sticky-cta');
+  const foot = document.querySelector('footer');
+  if (bar) {
+    let footVisible = false;
+    if (foot && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; update(); }).observe(foot);
+    }
+    function update() { bar!.classList.toggle('show', window.scrollY > 520 && !footVisible); }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .sticky-cta { display: none; }
+  @media (max-width: 760px) {
+    .sticky-cta {
+      position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 45;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; padding: 8px;
+      background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 36px rgba(7, 27, 42, .2);
+      transform: translateY(140%); transition: transform .35s var(--ease); visibility: hidden;
+    }
+    .sticky-cta.show { transform: none; visibility: visible; }
+    .sticky-cta .btn { min-height: 46px; padding: 10px 12px; font-size: 14px; }
+    .sticky-cta .btn:hover { transform: none; }
+    :global(.menu-open) .sticky-cta { display: none; }
+  }
+</style>

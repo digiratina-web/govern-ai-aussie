@@ -1,0 +1,214 @@
+---
+import '@fontsource-variable/manrope';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import Analytics from '../components/Analytics.astro';
+import { SITE_NAME, DEFAULT_DESCRIPTION, DIGIRATINA, SOCIAL, AREA_SERVED, getCrumbs } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;            // path under /public or absolute URL
+  imageAlt?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  crumb?: string;            // label for the current page in breadcrumbs
+  article?: { published: string; modified?: string; section?: string; keywords?: string[]; wordCount?: number };
+  schema?: Record<string, unknown>[]; // extra page-level JSON-LD nodes
+}
+
+const {
+  title = 'AI Governance Australia | Govern AI Aussie',
+  description = DEFAULT_DESCRIPTION,
+  image = '/social-preview-2026.jpg',
+  imageAlt = 'Govern AI Aussie logo with the tagline Responsible AI. Confident Business.',
+  noindex = false,
+  type = 'website',
+  crumb,
+  article,
+  schema = [],
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const siteUrl = site.toString().replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, site).toString();
+const ogImage = new URL(image, site).toString();
+const isHome = Astro.url.pathname === '/';
+
+if (import.meta.env.PROD && site.hostname === 'example.com' && Astro.url.pathname === '/') {
+  console.warn('\n⚠  PUBLIC_SITE_URL is not set. Canonical URLs, sitemap and schema use https://govern-ai-aussie.com.\n');
+}
+
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+const crumbs = getCrumbs(Astro.url.pathname, crumb);
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': orgId,
+    name: SITE_NAME,
+    alternateName: 'GovernAI Aussie',
+    slogan: 'Responsible AI. Confident Business.',
+    description: 'AI governance consultancy helping organisations assess AI risk, prepare for Australian privacy requirements on automated decisions and implement responsible AI controls.',
+    url: `${siteUrl}/`,
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/kangaroo-mark.png`, width: 540, height: 388 },
+    image: `${siteUrl}/social-preview-2026.jpg`,
+    areaServed: AREA_SERVED.map((c) => ({ '@type': 'Country', name: c.name, identifier: c.code })),
+    knowsAbout: [
+      'AI governance', 'Responsible AI', 'AI risk assessment', 'Automated decision-making',
+      'Privacy Act 1988 (Cth)', 'Australian Privacy Principles', 'APP 1.7 automated decision disclosures', 'ISO/IEC 42001',
+      'AI management systems', 'AI vendor due diligence', 'AI policy development', 'Generative AI governance',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'AI governance services',
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Governance Quick Scan' }, priceSpecification: { '@type': 'PriceSpecification', minPrice: 1950, priceCurrency: 'AUD' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Readiness & Risk Assessment' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Implementation & Governance Support' } },
+      ],
+    },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: `${siteUrl}/contact/`, availableLanguage: ['en'], areaServed: AREA_SERVED.map((c) => c.code) },
+    parentOrganization: {
+      '@type': 'Organization',
+      name: DIGIRATINA.name,
+      url: DIGIRATINA.url,
+      address: { '@type': 'PostalAddress', ...DIGIRATINA.address },
+      sameAs: SOCIAL.map((s) => s.url),
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${siteUrl}/`,
+    name: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    inLanguage: 'en-AU',
+    publisher: { '@id': orgId },
+  },
+  {
+    '@type': type === 'article' ? 'WebPage' : (Astro.url.pathname.startsWith('/about') ? 'AboutPage' : Astro.url.pathname.startsWith('/contact') ? 'ContactPage' : 'WebPage'),
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en-AU',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': orgId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+    ...(isHome ? {} : { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
+  },
+];
+
+if (!isHome) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, site).toString() })),
+  });
+}
+
+if (type === 'article' && article) {
+  graph.push({
+    '@type': 'BlogPosting',
+    '@id': `${canonical}#article`,
+    headline: crumb ?? title,
+    description,
+    url: canonical,
+    mainEntityOfPage: { '@id': `${canonical}#webpage` },
+    image: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+    datePublished: article.published,
+    dateModified: article.modified ?? article.published,
+    articleSection: article.section,
+    isAccessibleForFree: true,
+    keywords: (article.keywords ?? ['AI governance', 'Australia']).join(', '),
+    ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+    about: [{ '@type': 'Thing', name: 'AI governance' }, { '@type': 'Legislation', name: 'Privacy Act 1988 (Cth)', legislationJurisdiction: 'AU' }],
+    citation: ['https://www.oaic.gov.au/', 'https://www.legislation.gov.au/', 'https://www.industry.gov.au/'],
+    inLanguage: 'en-AU',
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+  });
+}
+
+const jsonld = { '@context': 'https://schema.org', '@graph': [...graph, ...schema] };
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <meta name="theme-color" content="#0b2337" />
+  <meta name="author" content={SITE_NAME} />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:secure_url" content={ogImage} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  {article && <meta property="article:published_time" content={article.published} />}
+  {article && <meta property="article:modified_time" content={article.modified ?? article.published} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@digiratina" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+
+  <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <Analytics />
+  <slot name="head" />
+</head>
+<body>
+  <Analytics part="body" />
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <Header />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+  <StickyCta />
+
+  <script>
+    // Scroll-reveal: progressively enhances [data-reveal] elements.
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

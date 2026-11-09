@@ -1,0 +1,47 @@
+---
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+const faqs = [
+  { q: 'Is ISO/IEC 42001 mandatory in Australia?', a: 'Not generally. It is a voluntary international standard. Some customers, tenders or contracts may ask for it, and Australian laws such as the Privacy Act apply separately.' },
+  { q: 'Can an organisation be certified to ISO/IEC 42001?', a: 'Yes. Like other management system standards, organisations can be audited and certified by an independent certification body. Govern AI Aussie does not issue certification.' },
+  { q: 'Does ISO/IEC 42001 certification mean we comply with the Privacy Act?', a: 'No. Certification shows that an AI management system meets the standard. It does not confirm compliance with the Privacy Act, the December 2026 automated decision requirements or sector-specific laws.' },
+];
+---
+<Article
+  seoTitle="ISO/IEC 42001 in Australia: What It Is and Who Needs It"
+  title="ISO/IEC 42001 and Australian AI guidance"
+  section="Standards explained"
+  published="2026-10-30"
+  modified="2026-11-06"
+  keywords={['ISO 42001 Australia', 'ISO/IEC 42001', 'AI management system', 'ISO 42001 certification', 'AI governance standard']}
+  description="What ISO/IEC 42001 is, whether Australian businesses need it, how certification works and how it relates to the Privacy Act and Australian AI guidance."
+  intro="ISO/IEC 42001 is the international standard for AI management systems. This guide explains what it covers, when it is worth pursuing in Australia and how it fits alongside privacy law and government guidance."
+  takeaways={[
+    'ISO/IEC 42001, published in December 2023, sets requirements for an AI management system (AIMS).',
+    'It is voluntary in Australia, but customers and tenders may ask for it.',
+    'It follows the same structure as other ISO management standards, such as ISO/IEC 27001, which makes integration easier.',
+    'Certification does not confirm compliance with the Privacy Act or the December 2026 automated decision rules.',
+  ]}
+  related={['/insights/ai-policy-essentials/', '/insights/how-to-build-an-ai-register/', '/insights/ai-governance-checklist/', '/insights/ai-vendor-due-diligence-questions/']}>
+  <h2>What is ISO/IEC 42001?</h2>
+  <p>ISO/IEC 42001 is an international standard published by ISO and IEC in December 2023. It specifies requirements for establishing, implementing, maintaining and continually improving an <strong>AI management system</strong>: the policies, roles, processes and controls an organisation uses to develop, provide or use AI responsibly.</p>
+  <p>It covers areas such as AI policy, leadership and accountability, risk and impact assessment, data management, the AI system lifecycle, use of third-party AI, monitoring and continual improvement.</p>
+
+  <h2>Is ISO/IEC 42001 mandatory for Australian businesses?</h2>
+  <p>No. It is a voluntary standard. Australian organisations still need to meet their legal obligations separately, including the <a href="/australian-ai-regulations/">Privacy Act and sector-specific rules</a>. The Australian Government’s voluntary responsible AI guidance, including the Voluntary AI Safety Standard published in 2024, was designed to be consistent with international standards such as ISO/IEC 42001.</p>
+
+  <h2>When is it worth pursuing?</h2>
+  <ul>
+    <li>Customers, partners or tenders ask for evidence of structured AI governance.</li>
+    <li>You develop or provide AI products to other organisations.</li>
+    <li>You already run ISO/IEC 27001 or ISO 9001 and want AI governance in the same system.</li>
+    <li>AI is central to your operations and you want an externally recognised framework.</li>
+  </ul>
+  <p>For many smaller organisations, a proportionate starting point is an <a href="/insights/how-to-build-an-ai-register/">AI register</a>, a clear <a href="/insights/ai-policy-essentials/">AI policy</a> and a risk review. These steps align with the standard and can grow into it later.</p>
+
+  <h2>How does it relate to ISO/IEC 27001?</h2>
+  <p>ISO/IEC 42001 uses the harmonised structure shared by ISO management system standards. Clauses on context, leadership, planning, support, operation, performance evaluation and improvement will look familiar to teams that run ISO/IEC 27001 for information security, so the two can be operated together.</p>
+
+  <h2>Questions people ask</h2>
+  <Faq items={faqs} />
+</Article>

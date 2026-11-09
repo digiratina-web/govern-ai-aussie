@@ -1,0 +1,59 @@
+---
+// Live countdown to the 10 December 2026 Privacy Act commencement (AEDT).
+interface Props { variant?: 'hero' | 'card' }
+const { variant = 'hero' } = Astro.props;
+const target = new Date('2026-12-10T00:00:00+11:00');
+const ms = target.getTime() - Date.now();
+const days = Math.max(0, Math.floor(ms / 86400000));
+---
+<div class={`cd cd-${variant}`} data-target={target.toISOString()}>
+  <p class="sr-only cd-sr">{days} days until the automated decision transparency changes take effect on 10 December 2026.</p>
+  <div class="cd-units" aria-hidden="true">
+    <div><b data-u="d">{days}</b><span>days</span></div>
+    <div><b data-u="h">--</b><span>hrs</span></div>
+    <div><b data-u="m">--</b><span>min</span></div>
+    <div><b data-u="s">--</b><span>sec</span></div>
+  </div>
+  <p class="cd-label" aria-hidden="true">until <strong>10 Dec 2026</strong> · AEDT</p>
+</div>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+  document.querySelectorAll<HTMLElement>('.cd').forEach((el) => {
+    const t = new Date(el.dataset.target!).getTime();
+    const q = (u: string) => el.querySelector<HTMLElement>(`[data-u="${u}"]`)!;
+    const tick = () => {
+      let ms = t - Date.now();
+      if (ms <= 0) { el.classList.add('cd-done'); el.querySelector('.cd-units')!.innerHTML = '<div class="cd-live">Now in effect</div>'; return false; }
+      const d = Math.floor(ms / 86400000); ms -= d * 86400000;
+      const h = Math.floor(ms / 3600000); ms -= h * 3600000;
+      const m = Math.floor(ms / 60000); ms -= m * 60000;
+      const s = Math.floor(ms / 1000);
+      q('d').textContent = String(d); q('h').textContent = pad(h); q('m').textContent = pad(m); q('s').textContent = pad(s);
+      const sr = el.querySelector('.cd-sr'); if (sr) sr.textContent = `${d} days until the automated decision transparency changes take effect on 10 December 2026.`;
+      return true;
+    };
+    if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+  });
+</script>
+
+<style>
+  .cd-units { display: flex; gap: 8px; }
+  .cd-units > div { min-width: 64px; padding: 10px 8px 8px; border-radius: 14px; text-align: center; }
+  .cd-units b { display: block; font-family: var(--font-head); font-size: 28px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cd-units span { display: block; margin-top: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .cd-label { margin: 10px 0 0; font-size: 13px; }
+  .cd-live { font-family: var(--font-head); font-weight: 800; font-size: 20px; padding: 8px 4px; }
+  .cd-hero .cd-units > div { background: #ffffff0f; border: 1px solid #5fe7d440; }
+  .cd-hero .cd-units b { color: #fff; }
+  .cd-hero .cd-units span { color: #9fd9d0; }
+  .cd-hero .cd-units > div:first-child { background: var(--mint); border-color: var(--mint); }
+  .cd-hero .cd-units > div:first-child b, .cd-hero .cd-units > div:first-child span { color: var(--deep); }
+  .cd-hero .cd-label { color: #c1d7df; }
+  .cd-hero .cd-label strong { color: #fff; }
+  .cd-card .cd-units > div { background: #ffffff14; border: 1px solid #6cacae55; }
+  .cd-card .cd-units b { color: #fff; font-size: 24px; }
+  .cd-card .cd-units span { color: #91f0d9; }
+  .cd-card .cd-label { color: #d0e1e7; }
+  @media (max-width: 420px) { .cd-units { gap: 6px; } .cd-units > div { min-width: 0; flex: 1; } .cd-units b { font-size: 24px; } }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found | Govern AI Aussie" description="The page you were looking for could not be found." noindex>
+  <PageHero eyebrow="Error 404" title="Page not found" lead="The link may be out of date or the page may have moved. Please try one of the pages below." showCrumbs={false}>
+    <div class="actions">
+      <a class="btn mint" href="/">Go to homepage <span class="arr right" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="/services/">Our services</a>
+      <a class="btn ghost" href="/readiness-checker/">Readiness checker</a>
+      <a class="btn ghost" href="/contact/">Contact us</a>
+    </div>
+  </PageHero>
+</Base>

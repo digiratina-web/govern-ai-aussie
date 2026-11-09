@@ -1,0 +1,52 @@
+---
+import Article from '../../../layouts/Article.astro';
+---
+<Article
+  keywords={['AI vendor due diligence', 'AI vendor assessment questions', 'AI procurement checklist', 'third-party AI risk', 'AI supplier risk']}
+  seoTitle="AI Vendor Due Diligence: 12 Questions to Ask"
+  title="AI vendor due diligence: 12 questions to ask before you buy"
+  section="Practical guide"
+  published="2026-11-06"
+  description="Twelve questions to ask AI suppliers about data use, security, accuracy, bias, human oversight and accountability before you sign a contract."
+  intro="Most organisations do not build their own AI. They buy it, or it arrives as a new feature in software they already use. Using a vendor doesn’t transfer your responsibilities, so ask the right questions up front."
+  takeaways={[
+    'Using an AI product from another company generally does not remove your own privacy and governance obligations.',
+    'Ask where data goes, whether it trains the vendor’s models, how accuracy and bias are tested, and how decisions can be explained.',
+    'Get key commitments into the contract, not just the sales deck.',
+    'Record each AI vendor in your AI register and review them periodically.',
+  ]}
+  related={['/insights/how-to-build-an-ai-register/', '/insights/ai-policy-essentials/', '/insights/app-1-7-automated-decision-privacy-policy/', '/insights/shadow-ai-staff-generative-ai/']}>
+  <h2>Data and privacy</h2>
+  <ol>
+    <li><strong>What data does the product collect, and where is it stored and processed?</strong> Including any offshore locations and subcontractors.</li>
+    <li><strong>Is our data used to train or improve your models?</strong> Can we opt out, and is that the default?</li>
+    <li><strong>How long is data retained, and can it be deleted on request?</strong></li>
+  </ol>
+
+  <h2>Security</h2>
+  <ol start="4">
+    <li><strong>What security certifications or independent assessments do you hold?</strong> Ask for current reports, not just logos.</li>
+    <li><strong>How will you notify us of a security incident or data breach, and how quickly?</strong></li>
+  </ol>
+
+  <h2>Performance and fairness</h2>
+  <ol start="6">
+    <li><strong>How is accuracy measured, and on what data?</strong> Is it representative of Australian customers or staff?</li>
+    <li><strong>How do you test for and reduce bias?</strong> Especially important for <a href="/industries/#hr-recruitment">recruitment</a>, <a href="/industries/#financial-services">credit and insurance</a> decisions.</li>
+    <li><strong>How do you monitor the model over time, and tell us about significant changes?</strong></li>
+  </ol>
+
+  <h2>Transparency and control</h2>
+  <ol start="9">
+    <li><strong>Can the product explain why it produced a particular output or decision?</strong> You may need this for complaints and for <a href="/insights/app-1-7-automated-decision-privacy-policy/">privacy policy disclosures</a>.</li>
+    <li><strong>Can our staff review, override and log decisions?</strong></li>
+    <li><strong>What audit logs are available to us?</strong></li>
+  </ol>
+
+  <h2>Accountability</h2>
+  <ol start="12">
+    <li><strong>What do you commit to in the contract?</strong> Data use, security, notification, support for audits and what happens at exit.</li>
+  </ol>
+
+  <div class="callout">Tip: score each vendor’s answers and record them in your <a href="/insights/how-to-build-an-ai-register/">AI register</a>. Higher-impact uses deserve deeper checks.</div>
+</Article>

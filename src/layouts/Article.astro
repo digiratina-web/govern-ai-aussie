@@ -1,0 +1,89 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ARTICLES, formatDate } from '../data/site';
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  section: string;
+  published: string;
+  modified?: string;
+  takeaways?: string[];  // "Key takeaways" box: short, quotable answers (helps GEO / featured snippets)
+  related?: string[];
+  keywords?: string[];   // primary keyword first, then secondary keywords (BlogPosting schema)
+  seoTitle?: string;     // <title> override when the headline is long (aim for 60 characters or fewer)    // URLs to feature in "Keep reading"; defaults to the newest other articles
+}
+const { title, description, intro, section, published, modified, takeaways, related, seoTitle, keywords } = Astro.props;
+const others = ARTICLES.filter((a) => a.url !== Astro.url.pathname);
+const relatedList = (related?.length ? related.map((u) => others.find((a) => a.url === u)).filter(Boolean) : others).slice(0, 4) as typeof ARTICLES;
+const current = ARTICLES.find((a) => a.url === Astro.url.pathname);
+---
+<Base title={seoTitle ?? `${title} | Govern AI Aussie`} description={description} type="article" crumb={title} article={{ published, modified, section, keywords }}>
+  <PageHero eyebrow={section} title={title} lead={intro} crumb={title}>
+    <p class="art-meta">
+      <span>By Govern AI Aussie</span><span aria-hidden="true">·</span>
+      <time datetime={published}>{formatDate(published)}</time>
+      {modified && modified !== published && <><span aria-hidden="true">·</span><span>Updated <time datetime={modified}>{formatDate(modified)}</time></span></>}
+      {current && <><span aria-hidden="true">·</span><span>{current.readMins} min read</span></>}
+    </p>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <article class="prose art-body article-reading-layout">
+        {takeaways && takeaways.length > 0 && (
+          <aside class="takeaways" aria-label="Key takeaways">
+            <b>Key takeaways</b>
+            <ul>{takeaways.map((t) => <li>{t}</li>)}</ul>
+          </aside>
+        )}
+        <slot />
+        <h2>Where to find authoritative guidance</h2>
+        <p>Refer to the <a href="https://www.oaic.gov.au/" target="_blank" rel="noopener">OAIC</a>, the <a href="https://www.legislation.gov.au/" target="_blank" rel="noopener">Federal Register of Legislation</a>, and the <a href="https://www.industry.gov.au/" target="_blank" rel="noopener">Australian Department of Industry</a>. New to the terminology? See our <a href="/glossary/">AI governance glossary</a>. This article is general information, not legal advice.</p>
+        <div class="callout">Not sure where you stand? Try the free <a href="/automated-decision-scope-check/">automated decision scope check</a> or the <a href="/readiness-checker/">AI governance readiness checker</a>. Both are indicative starting points, not certifications.</div>
+        <div class="actions">
+          <a class="btn" href="/automated-decision-scope-check/">Check a decision <span class="arr right" aria-hidden="true">→</span></a>
+          <a class="btn secondary" href="/contact/">Talk to us <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section alt tight" aria-labelledby="related-h">
+    <div class="wrap">
+      <h2 id="related-h" class="rel-h">Keep reading</h2>
+      <div class="grid2">
+        {relatedList.map((a) => (
+          <a class="tile hover accent-top" href={a.url}>
+            <span class="eyebrow">{a.tag}</span>
+            <h3>{a.title}</h3>
+            <p>{a.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:26px"><a class="back" href="/insights/">← All insights</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  :global(.pagehero) .art-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font-size: var(--fs-xs); color: #a9c6d2; }
+  /* Shared layout for every Insights article: no empty reserved right column. */
+  .article-reading-layout { width: 100%; max-width: 1040px; margin-inline: auto; min-width: 0; }
+  .article-reading-layout :global(p), .article-reading-layout :global(li) { max-width: none; }
+  .article-reading-layout .takeaways { width: 100%; max-width: none; }
+  .article-reading-layout :global(h2), .article-reading-layout :global(h3), .article-reading-layout :global(.callout) { max-width: none; }
+  @media (max-width: 760px) { .article-reading-layout { max-width: 100%; } }
+  .rel-h { font-size: var(--fs-h2-sm); margin-bottom: var(--head-gap); }
+  .back { font-weight: 800; color: var(--teal-ink); }
+  .takeaways { background: linear-gradient(135deg, #eefaf8, #f6fbfc); border: 1px solid #bfe6dd; border-radius: 16px; padding: 22px 26px; margin: 0 0 34px; }
+  .takeaways b { display: block; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--teal-ink); margin-bottom: 10px; }
+  .takeaways ul { margin: 0; padding-left: 20px; }
+  .takeaways li { margin-bottom: 6px; }
+  .art-body :global(table) { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: var(--fs-sm); }
+  .art-body :global(th), .art-body :global(td) { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .art-body :global(th) { background: var(--surface); font-family: var(--font-head); font-size: var(--fs-xs); }
+  .art-body :global(.table-wrap) { overflow-x: auto; }
+  .art-body :global(.example) { background: var(--surface); border: 1px dashed #9fb9c1; border-radius: 12px; padding: 18px 20px; margin: 18px 0 26px; }
+  .art-body :global(.example p:last-child) { margin: 0; }
+  .art-body :global(.example-label) { display: block; font-family: var(--font-head); font-weight: 800; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--teal-ink); margin-bottom: 8px; }
+  .art-body :global(ol li::marker) { color: var(--teal-ink); font-weight: 800; }
+</style>

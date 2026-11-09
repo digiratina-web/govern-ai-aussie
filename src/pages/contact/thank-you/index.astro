@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+---
+<Base title="Thank You | Govern AI Aussie" description="Your Govern AI Aussie contact enquiry has been submitted." noindex>
+  <PageHero eyebrow="Enquiry received" title="Thank you for getting in touch." lead="Your enquiry has been submitted. Our team will review your message and respond as soon as possible.">
+    <div class="actions">
+      <a class="btn mint" href="/">Return to homepage <span class="arr right" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="/insights/">Read our insights <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </PageHero>
+</Base>
+
+<script>
+  import { track } from '../../../scripts/track';
+  // Primary conversion: only reached after a successful Netlify Forms submission.
+  track('generate_lead', { form_name: 'govern-ai-aussie-contact' });
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+const analytics = !!(import.meta.env.PUBLIC_GTM_ID || import.meta.env.PUBLIC_GA4_ID);
+---
+<Base title="Privacy Information | Govern AI Aussie" description="How Govern AI Aussie handles website visits, contact form enquiries and readiness checker responses, and how to contact us about privacy.">
+  <PageHero eyebrow="Privacy" title="Privacy information" lead="Transparency about how this website works." />
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Readiness checker</h2>
+      <p>The readiness checker calculates an indicative result locally in your browser. It does not automatically transmit your answers to a server.</p>
+      <h2>Enquiries</h2>
+      <p>When you submit the contact form, your enquiry details are processed through our website form provider and made available to our team to respond to your request.</p>
+      <h2>Hosting and analytics</h2>
+      <p>The hosting provider may process technical request data, such as IP addresses and browser information, to deliver and secure the website.</p>
+      {analytics ? (
+        <p>We use Google Analytics to understand how visitors use the website, for example which pages are viewed and whether enquiry forms are submitted. Google Analytics uses cookies and similar technologies. You can opt out using Google’s browser add-on or your browser’s privacy settings. We do not use advertising or remarketing features.</p>
+      ) : (
+        <p>No marketing analytics or advertising tracking scripts are currently used on this website.</p>
+      )}
+      <p>Review and expand this notice if you add analytics, CRM forms or other third-party services.</p>
+      <h2>Contact</h2>
+      <p>For privacy-related questions, please use our <a href="/contact/">contact form</a>.</p>
+    </div>
+  </section>
+</Base>

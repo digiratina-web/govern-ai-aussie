@@ -1,0 +1,76 @@
+---
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+const faqs = [
+  { q: 'When do the APP 1.7 automated decision requirements start?', a: 'They commence on 10 December 2026, under amendments made to the Privacy Act 1988 by the Privacy and Other Legislation Amendment Act 2024.' },
+  { q: 'Do we have to explain how our algorithm works?', a: 'The requirement is about describing the kinds of personal information used and the kinds of decisions involved, not publishing your model or source code. Other obligations, such as fairness, consumer protection or sector rules, may require more.' },
+  { q: 'Does a human reviewing the output take a decision out of scope?', a: 'Not necessarily. The requirement also covers decisions where a computer program does something substantially and directly related to making the decision, such as producing a score or recommendation a person relies on.' },
+];
+---
+<Article
+  keywords={['APP 1.7 privacy policy', 'automated decision disclosure privacy policy', 'APP 1.7 automated decisions', 'privacy policy wording automated decisions', 'Australian Privacy Principles']}
+  seoTitle="APP 1.7 Explained: Automated Decisions in Privacy Policies"
+  title="APP 1.7 explained: what your privacy policy must say about automated decisions"
+  section="Privacy & regulation"
+  published="2026-11-06"
+  description="From 10 December 2026, APP 1.7 requires privacy policies to describe certain automated decisions. Learn when it applies and how to prepare compliant wording."
+  intro="From 10 December 2026, organisations covered by the Privacy Act will need to tell people, in their privacy policy, when computer programs make or substantially support decisions that significantly affect them. This article explains what that means in practice."
+  takeaways={[
+    'New Australian Privacy Principle (APP) 1.7 starts on 10 December 2026.',
+    'It applies when a computer program makes, or does something substantially and directly related to making, a decision that could significantly affect someone, using their personal information.',
+    'Your privacy policy must describe the kinds of personal information used and the kinds of decisions involved. It does not require you to publish source code.',
+    'Start by listing your automated decisions, classify them, then draft clear wording for legal review.',
+  ]}
+  related={['/insights/december-2026-automated-decisions/', '/insights/how-to-build-an-ai-register/', '/insights/ai-governance-checklist/', '/insights/ai-vendor-due-diligence-questions/']}>
+  <h2>Where APP 1.7 comes from</h2>
+  <p>The <em>Privacy and Other Legislation Amendment Act 2024</em> added new transparency requirements to Australian Privacy Principle 1 (APPs 1.7 to 1.9). They were given a two-year lead time and commence on <strong>10 December 2026</strong>. They sit alongside your existing obligation to have a clearly expressed, up-to-date privacy policy.</p>
+
+  <h2>When does it apply?</h2>
+  <p>In broad terms, an organisation covered by the Privacy Act needs to address automated decisions in its privacy policy where <strong>all three</strong> of these are true:</p>
+  <ol>
+    <li><strong>A computer program is involved.</strong> It either makes the decision, or does something substantially and directly related to making it (for example, generating a risk score that a staff member relies on).</li>
+    <li><strong>The decision could reasonably be expected to significantly affect an individual’s rights or interests.</strong> Examples include decisions about benefits or entitlements, rights under a contract or agreement, or access to significant services or support.</li>
+    <li><strong>Personal information about the individual is used</strong> in the operation of the program.</li>
+  </ol>
+  <p>Not sure whether a particular decision qualifies? Try our free <a href="/automated-decision-scope-check/">automated decision scope check</a>.</p>
+
+  <h2>What your privacy policy needs to cover</h2>
+  <p>Where the requirement applies, your privacy policy will need to include information about:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Requirement</th><th>What it means in practice</th></tr></thead>
+      <tbody>
+        <tr><td>The kinds of personal information used</td><td>Categories of data the programs use, such as identity details, financial information, transaction history, location or inferred attributes.</td></tr>
+        <tr><td>The kinds of decisions made <em>solely</em> by computer programs</td><td>Fully automated decisions with no meaningful human involvement, such as automatic declines or account suspensions.</td></tr>
+        <tr><td>The kinds of decisions where a program does something <em>substantially and directly related</em> to making the decision</td><td>Decisions a person makes but that rely heavily on automated scoring, ranking or recommendations.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>An illustrative example</h2>
+  <p>Wording will depend entirely on your organisation and should be reviewed by legal counsel. As an illustration only:</p>
+  <div class="example">
+    <span class="example-label">Illustrative wording only. Not a template.</span>
+    <p>“We use automated systems to help assess applications for our products. For some applications, these systems decide automatically whether to approve or decline. For others, they produce an assessment that our staff use when making a decision. These systems use information such as your identity and contact details, the financial information you provide, your account and transaction history with us, and information from credit reporting bodies.”</p>
+  </div>
+
+  <h2>How to prepare: five practical steps</h2>
+  <ol>
+    <li><strong>Inventory your automated decisions.</strong> Start with an <a href="/insights/how-to-build-an-ai-register/">AI register</a> and include rules engines and vendor tools, not just “AI”.</li>
+    <li><strong>Classify each decision.</strong> Is it solely automated, substantially supported, or only minor admin help? Could it significantly affect someone?</li>
+    <li><strong>Map the personal information.</strong> Record the categories each program uses, including data inferred or bought from third parties.</li>
+    <li><strong>Draft clear wording.</strong> Describe kinds of information and kinds of decisions clearly, then have it reviewed by an Australian-qualified lawyer.</li>
+    <li><strong>Keep it current.</strong> Add a check to your change process so new or changed systems trigger a review of your privacy policy.</li>
+  </ol>
+
+  <h2>Common pitfalls</h2>
+  <ul>
+    <li>Assuming a “human in the loop” automatically takes a decision out of scope.</li>
+    <li>Overlooking vendor tools such as fraud screening, HR platforms or credit decisioning services.</li>
+    <li>Writing vague catch-all wording that doesn’t help people understand what happens.</li>
+    <li>Treating the policy update as a one-off rather than part of ongoing <a href="/services/">AI governance</a>.</li>
+  </ul>
+
+  <h2>Questions people ask</h2>
+  <Faq items={faqs} />
+</Article>

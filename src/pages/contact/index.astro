@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+---
+<Base title="Contact AI Governance Specialists | Govern AI Aussie" description="Contact Govern AI Aussie for an AI governance quick scan, readiness assessment or responsible AI implementation discussion.">
+  <PageHero eyebrow="Get in touch" title="Tell us how your organisation uses AI." lead="Share a few details and we will help you identify a sensible starting point." />
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="tile form-card" data-reveal>
+        <h2>Start a conversation</h2>
+        <p>Send your enquiry securely through the form below. We'll review it and get back to you.</p>
+        <!-- Web3Forms access key configured; manage recipient in Web3Forms dashboard. -->
+        <form name="govern-ai-aussie-contact" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="77644b63-cb83-4e04-abb1-b6e8db05cf27" />
+          <input type="hidden" name="subject" value="New Govern AI Aussie website enquiry" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="formrow two">
+            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
+            <div><label for="company">Organisation</label><input id="company" name="company" autocomplete="organization" required maxlength="120" /></div>
+          </div>
+          <div class="formrow"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" /></div>
+          <div class="formrow"><label for="message">How can we help?</label><textarea id="message" name="message" rows="5" required maxlength="2000" aria-describedby="message-hint"></textarea><span id="message-hint" class="small hint">Up to 2,000 characters.</span></div>
+          <p id="contact-form-status" role="status" aria-live="polite" class="small" hidden></p>
+          <button class="btn submit" type="submit">Send enquiry <span class="arr" aria-hidden="true">↗</span></button>
+          <p class="small">By submitting, you agree to our <a href="/privacy/">privacy notice</a>. Please don't include confidential or sensitive personal information.</p>
+        </form>
+      </div>
+
+      <aside class="contact-side" data-reveal style="--d:120ms">
+        <div class="side-card">
+          <h3>What happens next</h3>
+          <ol class="next">
+            <li><b>We review your enquiry</b><span>A member of our team reads every message.</span></li>
+            <li><b>We get back to you</b><span>We'll reply by email to arrange a short conversation.</span></li>
+            <li><b>We suggest a next step</b><span>This may be a Quick Scan or some initial guidance.</span></li>
+          </ol>
+        </div>
+        <div class="side-card">
+          <h3>Address</h3>
+          <address><p>Digiratina Technology Solutions<br />3 Shenton Way, #19-02, Shenton House<br />Singapore 068805</p></address>
+          <b class="follow">Follow Digiratina</b>
+          <SocialLinks variant="light" />
+        </div>
+        <a class="btn secondary" href="/readiness-checker/">Try the free readiness check <span class="arr" aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: 32px; align-items: start; }
+  .form-card { padding: var(--card-pad-lg); box-shadow: var(--shadow-sm); }
+  .form-card h2 { font-size: var(--fs-h2-sm); }
+  .formrow.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hint { display: block; margin-top: 6px; }
+  .submit { margin: 6px 0 16px; min-width: 190px; }
+  .contact-side { display: grid; gap: 18px; }
+  .side-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--card-pad); }
+  .side-card address { font-style: normal; }
+  .side-card address p { color: var(--muted); }
+  .follow { display: block; font-size: var(--fs-sm); margin-bottom: 10px; }
+  .next { list-style: none; counter-reset: n; padding: 0; margin: 0; }
+  .next li { counter-increment: n; position: relative; padding-left: 44px; margin-bottom: 16px; }
+  .next li:last-child { margin-bottom: 0; }
+  .next li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-btn); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; font-family: var(--font-head); }
+  .next b { display: block; font-size: var(--fs-sm); }
+  .next span { color: var(--muted); font-size: var(--fs-sm); }
+  .contact-side .btn { justify-self: start; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .formrow.two { grid-template-columns: 1fr; gap: 0; } .formrow.two > div + div { margin-top: 18px; } .submit { width: 100%; } }
+</style>
+
+<script>
+  import { track } from '../../scripts/track';
+  const form = document.querySelector<HTMLFormElement>('form[name="govern-ai-aussie-contact"]');
+  const status = document.querySelector<HTMLElement>('#contact-form-status');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form || !status) return;
+    const key = (form.elements.namedItem('access_key') as HTMLInputElement)?.value;
+    status.hidden = false;
+    if (!key || key === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      status.textContent = 'Contact form setup is pending. Please try again later.';
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+    status.textContent = 'Sending your enquiry…';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Submission failed');
+      track('contact_form_submit', { form_name: 'govern-ai-aussie-contact' });
+      window.location.assign('/contact/thank-you/');
+    } catch {
+      status.textContent = 'Sorry, your enquiry could not be sent. Please try again.';
+      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+    }
+  });
+</script>

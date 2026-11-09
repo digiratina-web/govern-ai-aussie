@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Set PUBLIC_SITE_URL to your live domain before launch.

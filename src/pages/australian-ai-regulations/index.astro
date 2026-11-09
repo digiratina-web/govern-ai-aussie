@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import { FAQ_CORE, FAQ_OVERSEAS, FAQ_CUSTOMER_DATA, FAQ_CERTIFY } from '../../data/site';
+---
+<Base title="Australian AI Rules and Requirements 2026 | Govern AI Aussie" description="Australia’s AI governance landscape explained: Privacy Act transparency rules for automated decisions from December 2026 and voluntary responsible AI guidance." crumb="Australian AI Rules">
+  <PageHero eyebrow="Australian AI landscape" title="What Australian businesses need to know about AI governance." lead="Not every guideline is a law, and not every requirement applies to every business. This page provides a clear starting point." />
+
+  <section class="section">
+    <div class="wrap reg-layout">
+      <aside class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <ol>
+          <li><a href="#december-2026">What changes in December 2026?</a></li>
+          <li><a href="#what-else">What else matters?</a></li>
+          <li><a href="#questions">Practical questions</a></li>
+          <li><a href="#resources">Official resources</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ol>
+      </aside>
+      <article class="prose">
+        <span class="pill">Updated October 2026 · General information</span>
+
+        <div class="keyfacts" data-reveal>
+          <div><span>Key date</span><b>10 December 2026</b></div>
+          <div><span>What changes</span><b>Transparency requirements for certain automated decisions</b></div>
+          <div><span>What it isn't</span><b>A universal AI certification requirement</b></div>
+        </div>
+
+        <h2 id="december-2026">What changes in December 2026?</h2>
+        <p>From 10 December 2026, amendments to the Australian Privacy Act introduce additional transparency requirements for privacy policies for certain automated decisions involving personal information. The requirements relate to specified decisions that significantly affect individuals' rights or interests, where applicable statutory conditions are met.</p>
+        <div class="callout"><b>Important distinction:</b> This is not a blanket requirement for every Australian business to obtain an AI certificate, and not all AI tools involve automated decisions covered by the new provisions.</div>
+
+        <h2 id="what-else">What else matters?</h2>
+        <ul class="defs">
+          <li><b>Australian Privacy Principles:</b> existing obligations around personal information can apply when AI systems collect, use or disclose it.</li>
+          <li><b>Sector requirements:</b> regulated organisations may face additional rules.</li>
+          <li><b>Voluntary guidance:</b> Australian government responsible AI guidance and guardrails can help shape governance practices even where not legally mandated.</li>
+        </ul>
+
+        <h2 id="questions">Practical questions for organisations</h2>
+        <ul class="checklist">
+          <li>Where is AI being used?</li>
+          <li>Which tools process personal information?</li>
+          <li>Are consequential decisions made or substantially supported by automation?</li>
+          <li>Can staff explain, review or override decisions?</li>
+          <li>Who is accountable for vendors, incidents and monitoring?</li>
+        </ul>
+
+        <h2 id="resources">Official resources</h2>
+        <p>For current legal interpretation, consult the relevant official sources and qualified Australian legal advisers:</p>
+        <ul>
+          <li><a href="https://www.oaic.gov.au/" target="_blank" rel="noopener">Office of the Australian Information Commissioner (OAIC)</a></li>
+          <li><a href="https://www.legislation.gov.au/" target="_blank" rel="noopener">Federal Register of Legislation</a></li>
+          <li><a href="https://www.industry.gov.au/" target="_blank" rel="noopener">Department of Industry, Science and Resources</a></li>
+          <li><a href="https://www.digital.gov.au/" target="_blank" rel="noopener">Digital Transformation Agency</a></li>
+        </ul>
+        <div class="callout warn">This page provides general educational information, not legal advice or a determination that a particular business complies with the law. Check official guidance for updates before acting.</div>
+        <div class="actions">
+          <a class="btn" href="/automated-decision-scope-check/">Check if a decision is in scope <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="/insights/app-1-7-automated-decision-privacy-policy/">What to put in your privacy policy</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap prose wide-section">
+      <span class="eyebrow">Frequently asked questions</span>
+      <h2>Questions Australian businesses ask</h2>
+      <Faq items={[...FAQ_CORE, FAQ_OVERSEAS, FAQ_CUSTOMER_DATA, FAQ_CERTIFY]} />
+    </div>
+  </section>
+</Base>
+<style>
+  .reg-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .toc { position: sticky; top: calc(var(--header-h) + 24px); border-left: 2px solid var(--line); padding-left: 18px; font-size: var(--fs-sm); }
+  .toc b { display: block; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--teal-ink); margin-bottom: 10px; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc a { display: block; padding: 6px 0; color: var(--muted); }
+  .toc a:hover { color: var(--teal-ink); }
+  .keyfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 8px; }
+  .keyfacts div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .keyfacts span { display: block; font-size: var(--fs-label); font-weight: 800; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--teal-ink); margin-bottom: 6px; font-family: var(--font-head); }
+  .keyfacts b { font-size: var(--fs-sm); line-height: 1.4; display: block; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { position: relative; padding-left: 34px; margin-bottom: 12px; }
+  .checklist li::before { content: '?'; position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 8px; background: var(--pale); color: var(--teal-ink); font-weight: 800; font-size: 13px; display: grid; place-items: center; font-family: var(--font-head); }
+  @media (max-width: 960px) {
+    .reg-layout { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; }
+  }
+  @media (max-width: 650px) { .keyfacts { grid-template-columns: 1fr; } }
+</style>

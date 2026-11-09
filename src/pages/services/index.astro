@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import { FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY, AREA_SERVED } from '../../data/site';
+
+const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const orgId = `${site.toString().replace(/\/$/, '')}/#organization`;
+const packages = [
+  { tag: 'STARTER', title: 'AI Governance Quick Scan', text: 'A focused review for organisations seeking an initial view of AI governance risks.', outputs: 'discovery session, high-level AI use inventory, key risk observations and a prioritised action summary.', price: 'Indicative starting price: AUD 1,950', priceValue: 1950 },
+  { tag: 'DETAILED', title: 'AI Readiness & Risk Assessment', text: 'A deeper examination of selected AI systems and how they are governed.', outputs: 'assessment of control gaps, risk register, governance roadmap and management briefing.', price: 'Pricing: scoped quotation.' },
+  { tag: 'ONGOING', title: 'Implementation & Governance Support', text: 'Turn the roadmap into processes, technical safeguards and ongoing review.', outputs: 'AI policies, approval workflows, testing and monitoring controls, team enablement.', price: 'Pricing: project or retainer quotation.' },
+];
+const serviceSchema = {
+  '@type': 'Service',
+  name: 'AI governance services',
+  serviceType: 'AI governance consulting',
+  provider: { '@id': orgId },
+  areaServed: AREA_SERVED.map((c) => ({ '@type': 'Country', name: c.name })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'AI governance services',
+    itemListElement: packages.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: p.title, description: `${p.text} Typical outputs: ${p.outputs}` },
+      ...(p.priceValue ? { priceSpecification: { '@type': 'PriceSpecification', price: p.priceValue, priceCurrency: 'AUD', minPrice: p.priceValue } } : {}),
+    })),
+  },
+};
+const reviewAreas = ['AI inventories and ownership', 'Handling of personal information', 'Security and vendor controls', 'Automated decisions and human review', 'Accuracy, fairness and reliability', 'Incident response', 'Monitoring', 'Staff awareness', 'Documentation and accountability'];
+---
+<Base title="AI Governance Services Australia | Govern AI Aussie" description="AI governance quick scans, risk assessments, responsible AI implementation and ongoing governance support for Australian businesses." schema={[serviceSchema]}>
+  <PageHero eyebrow="Our services" title="AI governance services" lead="Clearly scoped assessments, practical deliverables and engineering support when your organisation needs more than a report." />
+
+  <section class="section">
+    <div class="wrap grid3 pkg-grid">
+      {packages.map((p, i) => (
+        <article class={`tile hover accent-top pkg${i === 0 ? ' featured' : ''}`} data-reveal style={`--d:${i * 90}ms`}>
+          <span class="num">{p.tag}</span>
+          <h2 class="pkg-title">{p.title}</h2>
+          <p>{p.text}</p>
+          <p><b>Typical outputs:</b> {p.outputs}</p>
+          <p class="price"><b>{p.price}</b></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div><span class="overline">Our process</span><h2 id="how-h">How an engagement works</h2></div>
+        <p>This is a typical process. Each engagement is scoped to your organisation, industry and timeframe.</p>
+      </div>
+      <ol class="timeline">
+        <li data-reveal><span class="tl-n">1</span><h3>Free discovery call</h3><p>A short conversation about how you use AI today, your main concerns and your timeframe.</p></li>
+        <li data-reveal style="--d:80ms"><span class="tl-n">2</span><h3>Scope &amp; proposal</h3><p>A clear written scope, deliverables and price before any work begins.</p></li>
+        <li data-reveal style="--d:160ms"><span class="tl-n">3</span><h3>Assess</h3><p>Interviews, a review of systems and documents, an AI register and a map of automated decisions.</p></li>
+        <li data-reveal style="--d:240ms"><span class="tl-n">4</span><h3>Report &amp; roadmap</h3><p>Prioritised findings and a practical action plan for leadership approval.</p></li>
+        <li data-reveal style="--d:320ms"><span class="tl-n">5</span><h3>Implement</h3><p>Optional hands-on support: policies, workflows, technical safeguards and monitoring.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="report-h">
+    <div class="wrap report-grid">
+      <div data-reveal>
+        <span class="overline">What you receive</span>
+        <h2 id="report-h">A clear, prioritised report</h2>
+        <p>The Quick Scan report is written for senior decision makers. It is concise, specific to your organisation and prioritised. A typical report follows this structure.</p>
+        <a class="btn" href="/contact/">Request a Quick Scan <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="report" data-reveal style="--d:120ms" aria-label="Example report structure">
+        <div class="report-top"><span>Example report structure</span><span>AI Governance Quick Scan</span></div>
+        <ol>
+          <li><b>Executive summary</b><span>Where you stand, in one page</span></li>
+          <li><b>AI use inventory</b><span>Tools, owners, data and decision roles</span></li>
+          <li><b>Automated decision review</b><span>Which decisions may need disclosure from 10 Dec 2026</span></li>
+          <li><b>Risk observations</b><span>Privacy, security, oversight and vendor risks</span></li>
+          <li><b>Prioritised actions</b><span>Actions for now, next and later, each with an owner</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose wide-section review-section">
+      <h2 data-reveal>What we review</h2>
+      <ul class="chips" data-reveal>
+        {reviewAreas.map((r) => <li>{r}</li>)}
+      </ul>
+      <div class="callout">The right assessment scope depends on your <a href="/industries/">industry</a>, AI use cases and legal obligations. Legal interpretation or formal independent assurance can be provided with suitably qualified specialist partners where required.</div>
+      <a class="btn" href="/contact/">Request a scoped proposal <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose wide-section">
+      <span class="eyebrow">Frequently asked questions</span>
+      <h2>Questions Australian businesses ask</h2>
+      <Faq items={[...FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY]} />
+    </div>
+  </section>
+</Base>
+<style>
+  .pkg { display: flex; flex-direction: column; }
+  .pkg-title { font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: var(--ls-title); margin: 0 0 12px; }
+  .pkg .price { margin-top: auto; margin-bottom: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--navy); }
+  .pkg.featured { border-color: #9fd8d2; background: linear-gradient(180deg, #f2fbf9, #fff 45%); }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .chips li { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: var(--fs-sm); font-weight: 600; }
+  .chips li::marker { content: none; }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 22px; left: 23px; right: calc((100% - 64px) / 5 - 23px); height: 2px; background: linear-gradient(90deg, var(--teal), #9fd8d2); }
+  .timeline li { position: relative; }
+  .tl-n { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--teal-btn); color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 18px; margin-bottom: 16px; box-shadow: 0 0 0 6px var(--surface); }
+  .timeline h3 { font-size: var(--fs-h4); }
+  .timeline p { color: var(--muted); font-size: var(--fs-sm); }
+  .report-grid p { max-width: var(--measure-lead); }
+  .report-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .report { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; transform: rotate(-1deg); transition: transform .4s var(--ease); }
+  .report:hover { transform: rotate(0); }
+  .report-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 16px 22px; background: var(--navy); color: #fff; font-family: var(--font-head); font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .report-top span:first-child { color: var(--mint); }
+  .report ol { list-style: none; counter-reset: r; margin: 0; padding: 8px 22px 14px; }
+  .report li { counter-increment: r; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .report li:last-child { border: 0; }
+  .report li::before { content: counter(r, decimal-leading-zero); grid-row: span 2; font-family: var(--font-head); font-weight: 800; color: var(--teal-ink); }
+  .report b { font-size: var(--fs-sm); }
+  .report li span { color: var(--muted); font-size: var(--fs-xs); }
+  @media (max-width: 960px) {
+    .timeline { grid-template-columns: 1fr; gap: 0; }
+    .timeline::before { display: none; }
+    .timeline li:not(:last-child)::after { content: ''; position: absolute; left: 22px; top: 46px; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--teal), #9fd8d2); }
+    .timeline li { padding-left: 66px; padding-bottom: 14px; }
+    .tl-n { position: absolute; left: 0; top: 0; }
+    .report-grid { grid-template-columns: 1fr; gap: 30px; }
+    .report { transform: none; }
+  }
+</style>

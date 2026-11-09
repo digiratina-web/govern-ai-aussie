@@ -1,0 +1,233 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+
+const steps = [
+  {
+    id: 'covered',
+    q: 'Is your organisation covered by the Privacy Act?',
+    hint: 'Most organisations with annual turnover above $3 million are covered, as are Australian Government agencies. Some smaller businesses are also covered, for example health service providers and businesses that trade in personal information.',
+    opts: [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']],
+  },
+  {
+    id: 'program',
+    q: 'Does a computer program make the decision, or do something substantially and directly related to making it?',
+    hint: 'This includes rules engines, scoring models, AI tools and automated workflows. A program that produces a score or recommendation that staff usually follow can be relevant, not only fully automated decisions.',
+    opts: [['full', 'Yes, it makes the decision'], ['support', 'Yes, it substantially supports the decision'], ['minor', 'No, it only provides minor administrative help']],
+  },
+  {
+    id: 'impact',
+    q: 'Could the decision reasonably be expected to significantly affect someone’s rights or interests?',
+    hint: 'Examples include decisions about benefits or entitlements, contractual rights, or access to significant services or support, such as credit, insurance, housing, employment, healthcare or essential services.',
+    opts: [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']],
+  },
+  {
+    id: 'personal',
+    q: 'Does the program use personal information about the individual?',
+    hint: 'Personal information is information about an identified or reasonably identifiable person. Examples include names, contact details, account history, location and inferred attributes.',
+    opts: [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']],
+  },
+];
+
+const appSchema = {
+  '@type': 'WebApplication',
+  name: 'Automated Decision Scope Check (Australia, December 2026)',
+  url: new URL('/automated-decision-scope-check/', site).toString(),
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'AUD' },
+  description: 'A four-question check that indicates whether an automated decision may need to be disclosed in an Australian privacy policy from 10 December 2026.',
+};
+---
+<Base
+  title="Automated Decision Scope Check (Dec 2026) | Govern AI Aussie"
+  description="Four questions to see whether an automated or AI-supported decision may need disclosing in your privacy policy from 10 December 2026. Free and private."
+  crumb="Automated decision scope check"
+  schema={[appSchema]}>
+  <PageHero
+    eyebrow="Free self-assessment"
+    title="Is your automated decision in scope?"
+    lead="Choose one decision your organisation automates, such as a credit approval, CV screening or a fraud alert. Then answer four questions to see whether it may need disclosing in your privacy policy from 10 December 2026." />
+
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <div class="tile sc" id="sc">
+        <div class="sc-top">
+          <span class="sc-step" id="sc-step" aria-live="polite">Question 1 of {steps.length}</span>
+          <div class="sc-dots" aria-hidden="true">{steps.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : ''}></i>)}</div>
+        </div>
+
+        <form id="sc-form" novalidate>
+          {steps.map((s, i) => (
+            <fieldset class="sc-q" data-step={i} data-id={s.id} hidden={i !== 0}>
+              <legend><h2>{s.q}</h2></legend>
+              <p class="sc-hint">{s.hint}</p>
+              <div class="sc-opts">
+                {s.opts.map(([v, t]) => (
+                  <label class="sc-opt"><input type="radio" name={s.id} value={v} /><span>{t}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <p class="sc-err" id="sc-err" role="alert" hidden>Please choose an answer to continue.</p>
+          <div class="sc-nav">
+            <button type="button" class="btn secondary" id="sc-back" hidden><span class="arr" aria-hidden="true">←</span> Back</button>
+            <button type="submit" class="btn" id="sc-next">Next <span class="arr right" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <div class="sc-result" id="sc-result" hidden tabindex="-1">
+          <span class="sc-badge" id="sc-badge"></span>
+          <h2 id="sc-title"></h2>
+          <p id="sc-summary"></p>
+          <ul class="sc-why" id="sc-why"></ul>
+          <div class="sc-next-steps">
+            <h3>Suggested next steps</h3>
+            <ol id="sc-steps"></ol>
+          </div>
+          <div class="actions">
+            <a class="btn" href="/contact/">Get help with your disclosures <span class="arr" aria-hidden="true">↗</span></a>
+            <button type="button" class="btn secondary" id="sc-again">Check another decision</button>
+          </div>
+        </div>
+      </div>
+      <p class="small sc-note">This result is indicative only. It is based on a simplified reading of the Privacy Act changes, not legal advice. Your answers stay in your browser. Confirm your position with a qualified Australian adviser. Want a broader view? Try the <a href="/readiness-checker/">AI governance readiness checker</a> or read <a href="/insights/app-1-7-automated-decision-privacy-policy/">what to include in your privacy policy</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { track } from '../../scripts/track';
+  const form = document.getElementById('sc-form') as HTMLFormElement;
+  const qs = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.sc-q'));
+  const back = document.getElementById('sc-back') as HTMLButtonElement;
+  const next = document.getElementById('sc-next') as HTMLButtonElement;
+  const err = document.getElementById('sc-err') as HTMLElement;
+  const stepLabel = document.getElementById('sc-step') as HTMLElement;
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('.sc-dots i'));
+  const result = document.getElementById('sc-result') as HTMLElement;
+  const top = document.querySelector('.sc-top') as HTMLElement;
+  let cur = 0;
+
+  const val = (id: string) => (form.querySelector<HTMLInputElement>(`input[name="${id}"]:checked`)?.value ?? '');
+
+  const show = (i: number) => {
+    qs.forEach((q, n) => { q.hidden = n !== i; q.classList.toggle('enter', n === i); });
+    cur = i;
+    back.hidden = i === 0;
+    next.innerHTML = i === qs.length - 1 ? 'See my result <span class="arr" aria-hidden="true">↗</span>' : 'Next <span class="arr right" aria-hidden="true">→</span>';
+    stepLabel.textContent = `Question ${i + 1} of ${qs.length}`;
+    dots.forEach((d, n) => { d.classList.toggle('on', n <= i); });
+    err.hidden = true;
+    (qs[i].querySelector('h2') as HTMLElement).setAttribute('tabindex', '-1');
+    (qs[i].querySelector('h2') as HTMLElement).focus({ preventScroll: true });
+  };
+
+  // auto-advance on choose (keyboard users still use Next)
+  form.addEventListener('change', () => { err.hidden = true; });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = qs[cur].dataset.id!;
+    if (!val(id)) { err.hidden = false; return; }
+    // Early exits
+    if (cur < qs.length - 1 && !(id === 'covered' && val(id) === 'no')) { show(cur + 1); return; }
+    render();
+  });
+  back.addEventListener('click', () => show(Math.max(0, cur - 1)));
+
+  const render = () => {
+    const a = { covered: val('covered'), program: val('program'), impact: val('impact'), personal: val('personal') };
+    const why: string[] = [];
+    let level: 'likely' | 'possible' | 'unlikely';
+    if (a.covered === 'no') {
+      level = 'unlikely';
+      why.push('Your organisation may not be covered by the Privacy Act. Check the exceptions for small businesses, as your position can change as the business grows.');
+    } else if (a.program === 'minor' || a.impact === 'no' || a.personal === 'no') {
+      level = 'unlikely';
+      if (a.program === 'minor') why.push('The program only gives minor administrative help rather than making or substantially supporting the decision.');
+      if (a.impact === 'no') why.push('The decision is not expected to significantly affect the person’s rights or interests.');
+      if (a.personal === 'no') why.push('No personal information about the individual is used by the program.');
+    } else if ([a.covered, a.impact, a.personal].includes('unsure')) {
+      level = 'possible';
+      why.push('A computer program makes or substantially supports the decision.');
+      if (a.covered === 'unsure') why.push('It’s unclear whether your organisation is covered by the Privacy Act.');
+      if (a.impact === 'unsure') why.push('It’s unclear whether the decision significantly affects people. This is often the deciding factor.');
+      if (a.personal === 'unsure') why.push('It’s unclear whether personal information is used.');
+    } else {
+      level = 'likely';
+      why.push(a.program === 'full' ? 'A computer program makes the decision.' : 'A computer program does something substantially and directly related to making the decision.');
+      why.push('The decision could reasonably be expected to significantly affect the person.');
+      why.push('Personal information about the individual is used.');
+    }
+    const copy = {
+      likely: { badge: 'Likely in scope', title: 'This decision is likely to need disclosure.', summary: 'Based on your answers, your privacy policy may need to describe this kind of decision and the personal information used, from 10 December 2026.', steps: ['List every decision like this one across your organisation.', 'Record the kinds of personal information each program uses.', 'Draft wording for your privacy policy and have it reviewed by legal counsel.', 'Check human review, explanation and complaint pathways for affected people.'] },
+      possible: { badge: 'Possibly in scope', title: 'This decision may be in scope and needs a closer look.', summary: 'Some answers were uncertain, and those details usually decide the outcome. Clarify them before 10 December 2026.', steps: ['Confirm your Privacy Act coverage and the actual impact of the decision.', 'Map the data the program uses, including inferred data.', 'Document your reasoning either way. This is good governance practice.', 'Get advice on borderline decisions.'] },
+      unlikely: { badge: 'Unlikely in scope', title: 'This decision is unlikely to be in scope.', summary: 'Based on your answers, this particular decision may not trigger the new disclosure requirement. Good AI governance still matters for trust, security and other obligations.', steps: ['Record why you reached this view, and revisit it if the system changes.', 'Check your other automated decisions, as the outcome may differ.', 'Keep an AI register so new uses are assessed early.'] },
+    }[level];
+    (document.getElementById('sc-badge') as HTMLElement).textContent = copy.badge;
+    (document.getElementById('sc-title') as HTMLElement).textContent = copy.title;
+    (document.getElementById('sc-summary') as HTMLElement).textContent = copy.summary;
+    (document.getElementById('sc-why') as HTMLElement).innerHTML = why.map((w) => `<li>${w}</li>`).join('');
+    (document.getElementById('sc-steps') as HTMLElement).innerHTML = copy.steps.map((w) => `<li>${w}</li>`).join('');
+    result.dataset.level = level;
+    track('scope_check_complete', { result: level });
+    form.hidden = true; top.hidden = true; result.hidden = false;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  document.getElementById('sc-again')?.addEventListener('click', () => {
+    form.reset(); result.hidden = true; form.hidden = false; top.hidden = false; show(0);
+    document.getElementById('sc')?.scrollIntoView({ block: 'start' });
+  });
+</script>
+
+<style>
+  .sc { padding: var(--card-pad-lg); box-shadow: var(--shadow-md); border-color: #cfe6e6; scroll-margin-top: calc(var(--header-h) + 20px); }
+  .sc-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .sc-step { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--teal-ink); }
+  .sc-dots { display: flex; gap: 6px; }
+  .sc-dots i { width: 30px; height: 6px; border-radius: 9px; background: var(--pale); transition: background .3s; }
+  .sc-dots i.on { background: var(--teal-ink); }
+  .sc-q { border: 0; padding: 0; margin: 0; }
+  .sc-q legend { padding: 0; }
+  .sc-q h2 { font-size: var(--fs-h2-sm); line-height: 1.25; margin: 0 0 14px; max-width: 30ch; }
+  .sc-q h2:focus { outline: none; }
+  .sc-hint { max-width: var(--measure); color: var(--muted); background: var(--surface); border-radius: 12px; padding: 14px 16px; font-size: var(--fs-sm); }
+  @media (prefers-reduced-motion: no-preference) { .sc-q.enter { animation: fadeUp .4s var(--ease); } .sc-result:not([hidden]) { animation: fadeUp .5s var(--ease); } }
+  .sc-opts { display: grid; gap: 10px; margin-top: 18px; }
+  .sc-opt { position: relative; margin: 0; }
+  .sc-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+  .sc-opt span { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 18px; border: 1.5px solid #a9bfc6; border-radius: 14px; font-weight: 700; background: #fff; transition: all .2s; }
+  .sc-opt span::before { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #7d9ba5; transition: all .2s; }
+  .sc-opt:hover span { border-color: var(--teal-ink); background: #f5fcfb; }
+  .sc-opt input:checked + span { border-color: var(--teal-btn); background: var(--pale); color: var(--navy); box-shadow: 0 0 0 1px var(--teal-btn) inset; }
+  .sc-opt input:checked + span::before { border-color: var(--teal-btn); background: var(--teal-btn); box-shadow: inset 0 0 0 3px #fff; }
+  .sc-opt input:focus-visible + span { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
+  .sc-err { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: #fdecea; color: #8a2216; font-weight: 700; }
+  .sc-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+  .sc-nav #sc-next { margin-left: auto; }
+  .sc-result:focus { outline: none; }
+  .sc-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
+  .sc-badge::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .sc-result[data-level='likely'] .sc-badge { background: #fdecea; color: #8a2216; }
+  .sc-result[data-level='possible'] .sc-badge { background: #fff4dc; color: #7a5200; }
+  .sc-result[data-level='unlikely'] .sc-badge { background: var(--pale); color: #075a56; }
+  .sc-result h2 { margin: 16px 0 12px; font-size: var(--fs-h2-sm); max-width: 26ch; }
+  .sc-why { list-style: none; padding: 0; margin: 0 0 22px; }
+  .sc-why :global(li) { position: relative; padding-left: 26px; margin-bottom: 8px; color: var(--muted); }
+  .sc-why :global(li)::before { content: '→'; position: absolute; left: 0; color: var(--teal-ink); font-weight: 800; }
+  .sc-next-steps { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .sc-next-steps h3 { margin-bottom: 10px; }
+  .sc-next-steps ol { margin: 0; padding-left: 20px; }
+  .sc-next-steps :global(li) { margin-bottom: 6px; }
+  .sc-next-steps :global(li)::marker { color: var(--teal-ink); font-weight: 800; }
+  .sc-note { margin-top: 18px; }
+  @media (max-width: 560px) {
+    .sc-dots i { width: 18px; }
+    .sc-nav .btn { flex: 1; }
+  }
+</style>

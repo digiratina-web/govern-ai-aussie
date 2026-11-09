@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { ARTICLES, formatDate } from '../../data/site';
+const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const listSchema = {
+  '@type': 'ItemList',
+  name: 'Govern AI Aussie insights',
+  itemListElement: ARTICLES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.url, site).toString(), name: a.title })),
+};
+---
+<Base title="Australian AI Governance Insights & Updates | Govern AI Aussie" description="Practical guides on Australian AI governance: APP 1.7 automated decisions, AI registers, AI policies, shadow AI, vendor due diligence and ISO 42001." schema={[listSchema]}>
+  <PageHero eyebrow="Insights & updates" title="Insights and practical guides" lead="Australian regulatory developments, practical governance guides and useful questions for decision-makers.">
+    <div class="actions"><a class="btn ghost" href="/glossary/">AI governance glossary <span class="arr right" aria-hidden="true">→</span></a><a class="btn ghost" href="/automated-decision-scope-check/">Decision scope check <span class="arr right" aria-hidden="true">→</span></a></div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap grid3">
+      {ARTICLES.map((a, i) => (
+        <article class="tile hover accent-top card" data-reveal style={`--d:${i * 90}ms`}>
+          <span class="eyebrow">{a.tag}</span>
+          <h2><a href={a.url} class="stretched">{a.title}</a></h2>
+          <p>{a.summary}</p>
+          <div class="meta"><time datetime={a.date}>{formatDate(a.date)}</time><span aria-hidden="true">·</span><span>{a.readMins} min read</span></div>
+          <span class="more" aria-hidden="true">Read article <span>→</span></span>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .card { display: flex; flex-direction: column; }
+  .card h2 { font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: var(--ls-title); margin-bottom: 10px; }
+  .card h2 a { color: var(--ink); }
+  .stretched::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .card:hover h2 a { color: var(--teal-btn-hover); }
+  .card:focus-within { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
+  .card .stretched:focus-visible { outline: none; }
+  .meta { display: flex; gap: 8px; font-size: var(--fs-xs); color: var(--muted); margin-top: auto; padding-top: 6px; }
+  .more { margin-top: 14px; font-weight: 800; color: var(--teal-ink); font-family: var(--font-head); font-size: var(--fs-xs); }
+  .more span { display: inline-block; transition: transform .3s var(--ease); }
+  .card:hover .more span { transform: translateX(4px); }
+</style>

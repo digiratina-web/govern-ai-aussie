@@ -1,0 +1,432 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import kangaroo from '../assets/kangaroo-mark.png';
+import IndustryIcon from '../components/IndustryIcon.astro';
+import Countdown from '../components/Countdown.astro';
+import { ARTICLES, FAQ_CORE, FAQ_CERTIFY, FAQ_WHAT_IS, INDUSTRIES } from '../data/site';
+
+const services = [
+  { n: '01', icon: 'shield', tag: 'DISCOVER', title: 'AI Readiness & Risk', text: 'Find out where AI is already in use, where the risks are and what to address first.', href: '/services/' },
+  { n: '02', icon: 'layers', tag: 'DESIGN', title: 'Governance & Policies', text: 'Practical frameworks, clear responsibilities and safeguards that your teams can follow.', href: '/services/' },
+  { n: '03', icon: 'lock', tag: 'PROTECT', title: 'Privacy & Compliance', text: 'Understand relevant Australian requirements and strengthen human oversight.', href: '/australian-ai-regulations/' },
+  { n: '04', icon: 'check', tag: 'DELIVER', title: 'Responsible Implementation', text: 'Turn governance into real controls, workflows and accountable AI engineering.', href: '/services/' },
+];
+const featured = ARTICLES.filter((a) => a.featured).slice(0, 3);
+const frameworks = ['Privacy Act 1988 (Cth)', 'Australian Privacy Principles', 'APP 1.7 automated decisions', 'ISO/IEC 42001', 'OAIC AI guidance', 'Australian Government AI guidance', 'Australian Consumer Law', 'NIST AI RMF', 'Privacy impact assessments', 'Human oversight & explainability'];
+---
+<Base title="AI Governance Australia | Govern AI Aussie" description="Practical AI governance for Australian businesses: risk assessments, privacy support and responsible AI implementation ahead of the December 2026 changes.">
+  <!-- HERO -->
+  <section class="hx on-dark">
+    <div class="hx-mesh" aria-hidden="true"></div>
+    <div class="wrap hx-grid">
+      <div class="hx-copy">
+        <div class="hx-kicker" data-reveal><span class="live" aria-hidden="true"></span> AI GOVERNANCE FOR AUSTRALIAN BUSINESSES</div>
+        <h1 data-reveal style="--d:80ms"><span class="l1">December is approaching.</span> <span class="l2">Is your AI governance ready?</span></h1>
+        <p data-reveal style="--d:160ms">From 10 December 2026, organisations that use certain automated decisions will need to explain them in their privacy policies. We help Australian businesses assess what applies, identify gaps and put practical governance and technical safeguards in place.</p>
+        <div class="actions" data-reveal style="--d:240ms">
+          <a class="btn mint" href="/readiness-checker/">Assess your readiness <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="/services/">How we can help <span class="arr right" aria-hidden="true">→</span></a>
+        </div>
+        <div class="hx-deadline" data-reveal style="--d:320ms">
+          <Countdown variant="hero" />
+          <a class="hx-scope" href="/automated-decision-scope-check/">
+            <span>Not sure whether the changes affect you?</span>
+            <strong>Check a decision with our free tool <span aria-hidden="true">→</span></strong>
+          </a>
+        </div>
+      </div>
+      <figure class="hx-visual">
+        <div class="hx-stage">
+          <div class="orbit o2" aria-hidden="true"></div>
+          <div class="orbit o1" aria-hidden="true"><i></i></div>
+          <div class="orbit o3" aria-hidden="true"><i></i></div>
+          <div class="glow" aria-hidden="true"></div>
+          <div class="roo">
+            <Image src={kangaroo} alt="Govern AI Aussie kangaroo emblem, surrounded by three pillars of AI governance: human oversight, data protection and accountable AI" widths={[240, 320, 480, 540]} sizes="(max-width: 760px) 200px, 260px" loading="eager" fetchpriority="high" format="webp" quality={82} />
+          </div>
+          <div class="node node-a" aria-hidden="true"><span class="dot"></span>Human oversight</div>
+          <div class="node node-b" aria-hidden="true"><span class="dot"></span>Data protection</div>
+          <div class="node node-c" aria-hidden="true"><span class="dot"></span>Accountable AI</div>
+        </div>
+        <figcaption class="caption" aria-hidden="true">Responsible AI <span>✳</span> Confident business</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FRAMEWORKS TICKER -->
+  <section class="fw" aria-labelledby="fw-label">
+    <div class="wrap fw-inner">
+      <p class="fw-label" id="fw-label">Frameworks we work with</p>
+      <div class="fw-track">
+        <ul class="fw-list">{frameworks.map((f) => <li>{f}</li>)}</ul>
+        <ul class="fw-list" aria-hidden="true">{frameworks.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE TOOLS -->
+  <section class="quick" aria-labelledby="quick-h">
+    <div class="wrap">
+      <div class="quick-head" data-reveal>
+        <span class="overline">FREE TOOLS</span>
+        <h2 id="quick-h">Two free assessment tools</h2>
+      </div>
+      <div class="tools">
+        <a class="tool" href="/automated-decision-scope-check/" data-reveal>
+          <span class="tool-tag">4 questions</span>
+          <h3>Is your automated decision in scope?</h3>
+          <p>Check whether one decision may need disclosing in your privacy policy from 10 December 2026.</p>
+          <span class="tool-go">Run the scope check <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool" href="/readiness-checker/" data-reveal style="--d:100ms">
+          <span class="tool-tag">6 questions</span>
+          <h3>Where does your business stand?</h3>
+          <p>A practical snapshot of your AI governance maturity, tailored to your industry. No registration is required.</p>
+          <span class="tool-go">Take the readiness check <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div><span class="overline">WHAT WE HELP YOU DO</span><h2 id="svc-h">Practical support, from assessment to implementation</h2></div>
+        <p>We combine governance, risk assessment and software engineering, so recommendations can be put into practice.</p>
+      </div>
+      <div class="svc-grid">
+        {services.map((s, i) => (
+          <a class="svc" href={s.href} data-reveal style={`--d:${i * 80}ms`}>
+            <div class="svc-top"><span>{s.tag}</span><span>{s.n} / 04</span></div>
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                {s.icon === 'shield' ? <><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5z" /><path d="m9 12 2 2 4-4" /></>
+                  : s.icon === 'layers' ? <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>
+                  : s.icon === 'lock' ? <><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></>
+                  : <><path d="M4 12l5 5L20 6" /><circle cx="12" cy="12" r="10" /></>}
+              </svg>
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <div class="svc-link">Explore this service <span aria-hidden="true">↗</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section alt inds" aria-labelledby="ind-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div><span class="overline">BY SECTOR</span><h2 id="ind-h">Industries <span>we support</span></h2></div>
+        <p>Decisions about credit, healthcare, employment and customers carry the greatest risk. We tailor our work to the requirements of your sector.</p>
+      </div>
+      <div class="ind-grid">
+        {INDUSTRIES.map((ind, i) => (
+          <a class="ind-tile" href={`/industries/#${ind.id}`} data-reveal style={`--d:${i * 80}ms`}>
+            <span class="ind-ic" aria-hidden="true"><IndustryIcon name={ind.icon} /></span>
+            <h3>{ind.name}</h3>
+            <p>{ind.short}</p>
+            <span class="ind-go">See what applies <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="ind-more" data-reveal><a href="/industries/">View all industry guidance <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+
+  <!-- REGULATORY FEATURE -->
+  <section class="feature on-dark" aria-labelledby="feat-h">
+    <div class="wrap feature-grid">
+      <div data-reveal>
+        <span class="overline">AUSTRALIA IN FOCUS</span>
+        <h2 id="feat-h"><span class="line">Australian AI requirements</span> <span class="line">are changing</span></h2>
+        <p>Privacy obligations, industry rules and voluntary government guidance each work differently. We help you understand which requirements may apply to your organisation and where stronger governance is worthwhile.</p>
+        <a class="btn mint" href="/australian-ai-regulations/">Explore Australian AI rules <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      <article class="reg-card" data-reveal style="--d:120ms">
+        <div class="reg-top"><span>REGULATORY SPOTLIGHT</span><span class="live" aria-hidden="true"></span></div>
+        <div class="reg-date"><span class="big">10</span> <span>DEC<br />2026</span></div>
+        <Countdown variant="card" />
+        <h3>Automated decisions &amp; privacy transparency</h3>
+        <p>Certain Privacy Act entities will need to disclose specified automated decision-making practices in their privacy policies. This is <strong>not</strong> a universal AI certification deadline.</p>
+        <div class="reg-links">
+          <a class="reg-link" href="/insights/app-1-7-automated-decision-privacy-policy/">What to put in your privacy policy <span aria-hidden="true">↗</span></a>
+          <a class="reg-link" href="/insights/december-2026-automated-decisions/">Understand the change <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="section" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div data-reveal><span class="overline">OUR APPROACH</span><h2 id="steps-h">Our approach <span class="hl">in three steps</span></h2></div>
+      <ol class="steps">
+        <li data-reveal><span>01 · MAP</span><h3>See the whole picture</h3><p>Identify AI systems, users, data flows and decisions.</p></li>
+        <li data-reveal style="--d:100ms"><span>02 · ASSESS</span><h3>Find what matters</h3><p>Review privacy, security, oversight and accountability.</p></li>
+        <li data-reveal style="--d:200ms"><span>03 · ACT</span><h3>Make it operational</h3><p>Implement policies, controls and ongoing monitoring.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="insights" aria-labelledby="ins-h">
+    <div class="wrap insights-grid">
+      <div data-reveal>
+        <span class="overline">INSIGHTS &amp; UPDATES</span>
+        <h2 id="ins-h"><span class="line">Practical guidance</span> <span class="line">for Australian teams</span></h2>
+        <p>Clear, practical articles for organisations adopting AI in Australia.</p>
+        <a class="btn dark" href="/insights/">Browse insights <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="article-links">
+        {featured.map((a, i) => (
+          <li data-reveal style={`--d:${i * 80}ms`}>
+            <a href={a.url}><span class="tag">{a.tag}</span><strong>{a.title}</strong><span class="go" aria-hidden="true">↗</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div data-reveal><span class="overline">COMMON QUESTIONS</span><h2 id="faq-h">Frequently asked <span class="hl">questions</span></h2></div>
+      <div data-reveal style="--d:100ms"><Faq items={[FAQ_WHAT_IS, ...FAQ_CORE, FAQ_CERTIFY]} /></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="band on-dark" aria-labelledby="cta-h">
+    <div class="wrap" data-reveal>
+      <div>
+        <span class="overline">YOUR NEXT MOVE</span>
+        <h2 id="cta-h">Discuss your AI governance needs</h2>
+        <p>Tell us how your organisation uses AI and what concerns you. We will help you identify a sensible next step.</p>
+      </div>
+      <a class="btn mint" href="/contact/">Book a free consultation <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>
+
+
+<style>
+  /* ---------- Hero ---------- */
+  .hx { background: #061a2e; color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+  .hx-mesh { position: absolute; inset: 0; z-index: -2; opacity: .9;
+    background: radial-gradient(ellipse at 72% 42%, #0e6b76 0%, transparent 38%), radial-gradient(ellipse at 30% 95%, #153b63 0%, transparent 45%), linear-gradient(120deg, #06182b, #092b42); }
+  .hx-mesh::after { content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(#7cf7e00c 1px, transparent 1px), linear-gradient(90deg, #7cf7e00c 1px, transparent 1px);
+    background-size: 50px 50px; mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
+  .hx-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(32px, 4vw, 64px); padding-block: clamp(44px, 2rem + 3vw, 84px); }
+  .hx-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-label); letter-spacing: var(--ls-label); font-weight: 800; color: #b5fbee; font-family: var(--font-head);
+    padding: 7px 14px 7px 11px; border: 1px solid #5fe7d440; border-radius: 18px; background: #ffffff08; line-height: 1.5; }
+  .live { display: inline-block; width: 8px; height: 8px; background: #43f1c6; border-radius: 50%; animation: pulse 2.4s infinite; flex: none; }
+  .hx h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); margin: 20px 0 18px; }
+  .hx h1 .l1, .hx h1 .l2 { display: block; text-wrap: balance; }
+  .hx h1 .l2 { color: var(--mint); }
+  .hx-copy > p { max-width: 54ch; color: var(--on-dark); font-size: var(--fs-lead); line-height: 1.65; margin: 0; }
+  .hx .actions { margin: 26px 0 0; }
+
+  /* Deadline: countdown and the scope-check prompt sit together as one unit */
+  .hx-deadline { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #ffffff1a; }
+  .hx-scope { display: grid; gap: 2px; max-width: 30ch; font-size: var(--fs-sm); line-height: 1.45; color: #c9dae4; }
+  .hx-scope strong { color: var(--mint); text-decoration: underline; text-decoration-color: #5cf4d066; text-underline-offset: 4px; }
+  .hx-scope:hover strong { color: #fff; text-decoration-color: #fff; }
+
+  /* Illustration: a square stage keeps the orbits, kangaroo and labels in proportion at every size */
+  .hx-visual { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .hx-stage { position: relative; width: 100%; max-width: clamp(380px, 30vw, 500px); aspect-ratio: 1; display: grid; place-items: center; }
+  .orbit { position: absolute; inset: 0; margin: auto; border: 1px solid #5fe7d449; border-radius: 50%; aspect-ratio: 1; }
+  .orbit.o2 { width: 100%; border-style: dashed; opacity: .45; }
+  .orbit.o1 { width: 80%; }
+  .orbit.o3 { width: 63%; opacity: .7; }
+  .orbit i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+  .orbit.o3 i { width: 7px; height: 7px; top: -3.5px; background: #9ff8e8; }
+  .glow { position: absolute; inset: 0; margin: auto; width: 70%; aspect-ratio: 1; border-radius: 50%; filter: blur(14px);
+    background: radial-gradient(circle, #5af5ce40, #5af5ce0b 55%, transparent 70%); }
+  .roo { position: relative; width: 56%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid #61dcd45a; background: radial-gradient(circle at 50% 40%, #e9fbf8, #c7ece9 70%, #a6dcd9); box-shadow: 0 0 90px #33d9b233, inset 0 0 40px #ffffff80; }
+  .roo :global(img) { width: 80%; height: auto; filter: drop-shadow(0 14px 14px #0b233733); }
+  /* Labels frame the kangaroo: top left, right and bottom left, without covering it */
+  .node { position: absolute; translate: 0 -50%; white-space: nowrap; background: #0a3048f2; border: 1px solid #6bdac077; border-radius: 999px; padding: 8px 14px 8px 11px; color: #e8fff8;
+    font-family: var(--font-head); font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px #0004; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #43f1c6; box-shadow: 0 0 0 3px #43f1c626; flex: none; }
+  .node-a { left: 0; top: 24%; }
+  .node-b { right: -2%; top: 68%; }
+  .node-c { left: 4%; top: 84%; }
+  .caption { color: #c3e8e8; font-family: var(--font-head); font-size: 10.5px; letter-spacing: .2em; font-weight: 800; text-transform: uppercase; }
+  .caption span { color: #55f3c9; margin: 0 6px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit.o1 { animation: spin 28s linear infinite; }
+    .orbit.o2 { animation: spin 70s linear infinite reverse; }
+    .orbit.o3 { animation: spin 18s linear infinite reverse; }
+    .roo { animation: float 6s ease-in-out infinite; }
+    .glow { animation: breathe 6s ease-in-out infinite; }
+    .node-a { animation: bob 7s ease-in-out infinite; }
+    .node-b { animation: bob 8s ease-in-out -2s infinite; }
+    .node-c { animation: bob 9s ease-in-out -4s infinite; }
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes breathe { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  /* ---------- Frameworks ticker ---------- */
+  .fw { position: relative; background: var(--deep); color: #d6e7ee; border-bottom: 1px solid #1d3a4c; }
+  .fw::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #45eac3, transparent); }
+  .fw-inner { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  .fw-label { flex: none; margin: 0; padding-right: 24px; border-right: 1px solid #2a4b5e; font-family: var(--font-head); font-size: var(--fs-label); line-height: 1.4; font-weight: 800; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+  .fw-track { flex: 1 1 auto; min-width: 0; display: flex; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .fw-list { flex: none; display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .fw-list li { display: flex; align-items: center; white-space: nowrap; padding: 0 0 0 22px; font-size: var(--fs-sm); font-weight: 600; line-height: 64px; }
+  .fw-list li::after { content: ''; width: 5px; height: 5px; margin-left: 22px; border-radius: 1px; background: #45eac3; transform: rotate(45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fw-list { animation: marquee 48s linear infinite; }
+    @media (max-width: 760px) { .fw-list li { line-height: 52px; } }
+    .fw:hover .fw-list, .fw:focus-within .fw-list { animation-play-state: paused; }
+  }
+  @keyframes marquee { to { transform: translateX(-100%); } }
+  /* Without motion the ticker becomes a tidy, wrapping list of tags aligned to the content edge */
+  @media (prefers-reduced-motion: reduce) {
+    .fw-inner { align-items: flex-start; row-gap: 12px; padding-block: 16px; }
+    .fw-label { padding-top: 7px; }
+    .fw-track { mask-image: none; -webkit-mask-image: none; }
+    .fw-list[aria-hidden] { display: none; }
+    .fw-list { flex: 1 1 auto; flex-wrap: wrap; gap: 8px; }
+    .fw-list li { padding: 5px 13px; line-height: 1.4; font-size: var(--fs-xs); border: 1px solid #2a4b5e; border-radius: 999px; }
+    .fw-list li::after { display: none; }
+  }
+
+  /* ---------- Free tools ---------- */
+  .quick { padding: var(--section-y-sm) 0; }
+  .quick-head h2 { margin: 0 0 var(--head-gap); font-size: var(--fs-h2-sm); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap); }
+  .tool { position: relative; overflow: hidden; display: flex; flex-direction: column; background: #fff; border: 1px solid #bfe6dd; border-radius: 20px; padding: var(--card-pad-lg); transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+  .tool::after { content: ''; position: absolute; right: -70px; top: -70px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, #5cf4d040, transparent 70%); transition: transform .5s var(--ease); }
+  .tool:hover { transform: translateY(-5px); box-shadow: 0 22px 44px #092c431a; border-color: var(--teal-ink); color: var(--ink); }
+  .tool:hover::after { transform: scale(1.4); }
+  .tool-tag { align-self: flex-start; font-family: var(--font-head); font-size: var(--fs-label); font-weight: 800; letter-spacing: .06em; color: #075a56; background: var(--pale); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .tool h3 { font-size: var(--fs-h3); margin-bottom: 10px; }
+  .tool p { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 22px; max-width: 46ch; }
+  .tool-go { margin-top: auto; font-family: var(--font-head); font-weight: 800; color: var(--teal-ink); }
+  .tool-go span { display: inline-block; transition: transform .3s var(--ease); }
+  .tool:hover .tool-go span { transform: translateX(5px); }
+  .reg-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .reg-card :global(.cd) { margin: 6px 0 24px; }
+
+  .quick { background: #e9faf6; border-bottom: 1px solid #cfeee7; }
+  .quick-head .overline { margin-bottom: 10px; }
+
+  /* ---------- Services ---------- */
+  .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .svc { position: relative; overflow: hidden; background: var(--surface); border: 1px solid #dce9ec; border-radius: 18px; padding: var(--card-pad); display: flex; flex-direction: column; min-height: 300px;
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s, background .35s; }
+  .svc::after { content: ''; position: absolute; inset: auto -40% -60% auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, #5cf4d033, transparent 70%); opacity: 0; transition: opacity .35s; }
+  .svc:hover { transform: translateY(-6px); box-shadow: 0 22px 44px #092c431a; border-color: #28b7a6; background: #fff; color: var(--ink); }
+  .svc:hover::after { opacity: 1; }
+  .svc-top { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-label); letter-spacing: var(--ls-label); font-weight: 800; color: var(--teal-ink); font-family: var(--font-head); }
+  .svc-icon { margin: 28px 0 16px; width: 56px; height: 56px; border-radius: 17px; background: #d7f7ef; color: #075a56; display: grid; place-items: center; transition: transform .35s var(--ease), background .35s, color .35s; }
+  .svc:hover .svc-icon { transform: rotate(-6deg) scale(1.06); background: var(--teal-btn); color: #fff; }
+  .svc h3 { font-size: var(--fs-h3); }
+  .svc p { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+  .svc-link { margin-top: auto; color: var(--teal-ink); font-weight: 800; font-size: var(--fs-xs); display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-head); }
+  .svc-link span { transition: transform .3s var(--ease); }
+  .svc:hover .svc-link span { transform: translate(3px, -3px); }
+
+
+  /* ---------- Industries ---------- */
+  .ind-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .ind-tile { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #dce9ec; border-radius: 18px; padding: var(--card-pad); transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+  .ind-tile:hover { transform: translateY(-6px); box-shadow: 0 22px 44px #092c431a; border-color: #28b7a6; color: var(--ink); }
+  .ind-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--navy); color: var(--mint); margin-bottom: 18px; transition: transform .35s var(--ease), background .35s; }
+  .ind-tile:hover .ind-ic { transform: rotate(-6deg) scale(1.06); background: var(--teal-btn); color: #fff; }
+  .ind-tile h3 { font-size: var(--fs-h3); }
+  .ind-tile p { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+  .ind-go { margin-top: auto; font-weight: 800; font-size: var(--fs-xs); color: var(--teal-ink); font-family: var(--font-head); }
+  .ind-go span { display: inline-block; transition: transform .3s var(--ease); }
+  .ind-tile:hover .ind-go span { transform: translateX(4px); }
+  .ind-more { margin: 28px 0 0; }
+  .ind-more a { font-weight: 800; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; }
+  .inds h2 > span:not(.nw) { color: var(--teal-ink); }
+
+  /* ---------- Feature ---------- */
+  .feature { background: radial-gradient(circle at 90% 0%, #164f62, #071d31 55%); color: #fff; padding: var(--section-y) 0; }
+  .feature-grid { display: grid; grid-template-columns: 1fr .85fr; gap: 80px; align-items: center; }
+  .feature h2 { margin: 0 0 18px; }
+  .feature h2 .line + .line { color: var(--mint); }
+  .feature p { color: var(--on-dark); max-width: 550px; }
+  .feature .btn { margin-top: 10px; }
+  .reg-card { border: 1px solid #6cacae66; border-radius: var(--radius-lg); background: linear-gradient(140deg, #ffffff17, #ffffff08); padding: var(--card-pad-lg); box-shadow: 0 20px 60px #0003; position: relative; overflow: hidden; }
+  .reg-card::before { content: ''; position: absolute; top: -1px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, var(--mint), transparent); }
+  .reg-top { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-label); font-weight: 800; letter-spacing: var(--ls-label); color: #91f0d9; font-family: var(--font-head); }
+  .reg-date { font-family: var(--font-head); font-weight: 800; line-height: 1; display: flex; gap: 14px; align-items: center; margin: 22px 0 8px; }
+  .reg-date .big { font-size: clamp(4rem, 8vw, 6.4rem); letter-spacing: -.08em; }
+  .reg-date span:last-child { font-size: 20px; line-height: 1.2; color: var(--mint); }
+  .reg-card h3 { font-size: calc(var(--fs-h3) * 1.08); }
+  .reg-card p { font-size: var(--fs-sm); }
+  .reg-link { color: var(--mint); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #5cf4d066; }
+  .reg-link:hover { color: #fff; }
+
+  /* ---------- Steps ---------- */
+  .steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .steps li { position: relative; padding-top: 22px; border-top: 2px solid var(--line); }
+  .steps li::before { content: ''; position: absolute; top: -2px; left: 0; height: 2px; width: 100%; background: var(--teal); transform-origin: left; transform: scaleX(.25); transition: transform 1s var(--ease) .2s; }
+  .steps li.is-in::before, html:not(.js) .steps li::before { transform: scaleX(1); }
+  .steps span { color: var(--teal-ink); font-size: var(--fs-label); letter-spacing: var(--ls-label); font-weight: 800; font-family: var(--font-head); }
+  .steps h3 { margin: 14px 0 8px; }
+  .steps p { color: var(--muted); }
+
+  /* ---------- Insights ---------- */
+  .insights { padding: var(--section-y) 0; background: #eef7f8; }
+  .insights-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 5vw, 80px); }
+  .insights p { color: #4f6a77; }
+  .article-links { list-style: none; padding: 0; margin: 0; }
+  .article-links a { display: grid; grid-template-columns: 1fr auto; gap: 7px 15px; padding: 22px 0; border-bottom: 1px solid #c8dadd; transition: background .25s, padding .25s var(--ease); border-radius: 4px; }
+  .article-links li:first-child a { border-top: 1px solid #c8dadd; }
+  .article-links .tag { grid-column: 1 / -1; text-transform: uppercase; color: var(--teal-ink); font-size: var(--fs-label); letter-spacing: var(--ls-label); font-weight: 800; font-family: var(--font-head); }
+  .article-links strong { font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: var(--ls-title); text-wrap: balance; }
+  .article-links .go { font-size: 18px; transition: transform .3s var(--ease); }
+  .article-links a:hover { color: var(--teal-btn-hover); }
+  .article-links a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .article-links a:hover .go { transform: translate(3px, -3px); }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 80px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1050px) {
+    .svc-grid, .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .node { font-size: 9.5px; padding: 7px 12px 7px 10px; }
+    .feature-grid { gap: 40px; }
+  }
+  @media (max-width: 960px) {
+    .insights-grid, .faq-grid, .feature-grid { grid-template-columns: 1fr; gap: 32px; }
+    .reg-card { max-width: 560px; }
+    .hx-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hx-stage { max-width: 360px; }
+  }
+  @media (max-width: 760px) {
+    .hx-stage { max-width: 320px; }
+    .tools { grid-template-columns: 1fr; }
+    .fw-inner { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 16px; }
+    .fw-label { border-right: 0; padding: 0; }
+    .fw-track { align-self: stretch; }
+    .feature-grid, .insights-grid, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
+    .steps { grid-template-columns: 1fr; gap: 22px; }
+  }
+  @media (max-width: 480px) {
+    .node { font-size: 9px; letter-spacing: .08em; padding: 6px 10px 6px 9px; gap: 6px; }
+    .node-b { right: 0; }
+    .caption { font-size: 9.5px; letter-spacing: .16em; }
+    .hx-deadline { gap: 14px; }
+    .svc-grid, .ind-grid { grid-template-columns: 1fr; }
+    .svc { min-height: 0; }
+  }
+</style>

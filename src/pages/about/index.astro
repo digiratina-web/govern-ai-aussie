@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+---
+<Base title="About Govern AI Aussie | AI Governance Consultancy" description="Govern AI Aussie is an AI governance consultancy for Australian organisations, backed by the software engineering expertise of Digiratina Technology Solutions.">
+  <PageHero eyebrow="About Govern AI Aussie" title="Practical AI governance, backed by engineering" lead="Good AI governance should make innovation safer and more useful. It should not become a paperwork exercise." />
+
+  <section class="section">
+    <div class="wrap grid2 about-grid">
+      <div data-reveal>
+        <h2>Why Govern AI Aussie exists</h2>
+        <p>Organisations are adopting AI faster than their governance processes can adapt. Govern AI Aussie is a dedicated initiative focused on helping Australian organisations assess, plan and improve responsible AI adoption.</p>
+        <p>Our approach brings together structured governance assessment and hands-on technology delivery, with specialist legal or independent assurance partners engaged where appropriate.</p>
+      </div>
+      <div class="tile accent-top" data-reveal style="--d:120ms">
+        <span class="eyebrow">Our engineering connection</span>
+        <h3>An initiative by Digiratina Technology Solutions</h3>
+        <p>Govern AI Aussie is an initiative by Digiratina Technology Solutions, drawing on its software engineering capabilities. It should not be understood as an independently certified Australian AI compliance authority.</p>
+        <p><a href="https://www.digiratina.com/" target="_blank" rel="noopener">Visit Digiratina <span aria-hidden="true">↗</span></a></p>
+        <SocialLinks variant="light" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="overline" data-reveal>Our principles</span>
+      <h2 data-reveal>How we work</h2>
+      <div class="grid3">
+        <div class="tile hover accent-top" data-reveal><span class="num">01</span><h3>Clarity before complexity</h3><p>We explain the real issues in language decision-makers can use.</p></div>
+        <div class="tile hover accent-top" data-reveal style="--d:90ms"><span class="num">02</span><h3>Proportionate controls</h3><p>We match governance effort to the organisation's actual use and risk.</p></div>
+        <div class="tile hover accent-top" data-reveal style="--d:180ms"><span class="num">03</span><h3>Advice you can act on</h3><p>We focus on actions teams can own, measure and maintain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <div class="wrap grid2 about-grid">
+      <div data-reveal>
+        <span class="overline">What we do</span>
+        <h2 id="what-h">AI governance, from assessment to implementation</h2>
+        <p>We help organisations understand where AI is used, which risks and requirements matter, and what to do next. Our work covers AI readiness and risk assessments, governance frameworks and policies, preparation for the <a href="/insights/december-2026-automated-decisions/">December 2026 automated decision requirements</a>, and the technical controls that put governance into practice.</p>
+        <p><a href="/services/">See our AI governance services</a> or how we support <a href="/industries/">specific industries</a>.</p>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <span class="overline">Where we work</span>
+        <h2>Australia first, with international reach</h2>
+        <p>Our focus is Australian organisations and Australian requirements. We also support organisations in the United Kingdom, United States, Singapore and Sri Lanka that serve Australian customers or handle Australian personal information, as the Privacy Act <a href="/australian-ai-regulations/#faq">can apply to organisations outside Australia</a>.</p>
+        <p>Our engineering partner, Digiratina Technology Solutions, is based in Singapore.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-dark">
+    <div class="wrap" data-reveal>
+      <div><span class="overline">Contact us</span><h2>Have a question about your use of AI?</h2><p>Tell us where you are today and we will suggest a practical next step.</p></div>
+      <a class="btn mint" href="/contact/">Contact us <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .about-grid { align-items: start; gap: 48px; }
+  .about-grid h3 { font-size: var(--fs-h3); }
+  .about-grid > div > p a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .about-grid h2 { font-size: var(--fs-h2-sm); }
+</style>

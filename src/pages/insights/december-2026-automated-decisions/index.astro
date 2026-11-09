@@ -1,0 +1,63 @@
+---
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+const faqs = [
+  { q: 'When do the automated decision transparency rules start?', a: 'They commence on 10 December 2026, two years after the Privacy and Other Legislation Amendment Act 2024 received Royal Assent on 10 December 2024.' },
+  { q: 'Do the changes ban automated decision-making?', a: 'No. They are transparency requirements. Organisations can continue to use automated decisions, but where the requirements apply their privacy policy must describe the kinds of personal information used and the kinds of decisions involved.' },
+  { q: 'Does every Australian business need to act?', a: 'Only organisations covered by the Privacy Act that use computer programs in decisions that could significantly affect individuals, using personal information. Many businesses will find that some of their decisions are in scope and others are not.' },
+];
+---
+<Article
+  seoTitle="Privacy Act Changes December 2026: Automated Decisions"
+  title="Australia’s December 2026 automated decision-making changes"
+  section="Regulatory update"
+  published="2026-10-30"
+  modified="2026-11-06"
+  keywords={['Privacy Act changes December 2026', 'automated decision-making Australia', 'Privacy and Other Legislation Amendment Act 2024', 'APP 1.7', 'privacy reform Australia']}
+  description="What the Privacy Act changes starting 10 December 2026 mean for automated decisions in Australia: who is affected, what is required and how to prepare."
+  intro="From 10 December 2026, organisations covered by the Privacy Act must explain certain automated decisions in their privacy policies. This overview covers what is changing, who it affects, what it does not require and how to prepare."
+  takeaways={[
+    'The change comes from the Privacy and Other Legislation Amendment Act 2024 and starts on 10 December 2026.',
+    'It is a transparency requirement for privacy policies. It does not ban automated decisions or require AI certification.',
+    'It applies where a computer program makes, or substantially and directly supports, a decision that could significantly affect someone, using their personal information.',
+    'Start with an inventory of automated decisions, then decide which are in scope and update your privacy policy.',
+  ]}
+  related={['/insights/app-1-7-automated-decision-privacy-policy/', '/insights/how-to-build-an-ai-register/', '/insights/ai-governance-checklist/', '/insights/ai-vendor-due-diligence-questions/']}>
+  <h2>What is changing on 10 December 2026?</h2>
+  <p>The <em>Privacy and Other Legislation Amendment Act 2024</em> amended the <em>Privacy Act 1988</em> (Cth). It received Royal Assent on 10 December 2024. Most of its changes started soon after, but the new transparency requirements for automated decisions were given a two-year lead time and commence on <strong>10 December 2026</strong>.</p>
+  <p>From that date, Australian Privacy Principle 1 requires an entity’s privacy policy to include information about automated decisions that meet certain conditions. These new requirements are often referred to as APP 1.7 to 1.9.</p>
+
+  <h2>Which decisions are covered?</h2>
+  <p>In broad terms, a decision is relevant where all of the following apply:</p>
+  <ul>
+    <li>the organisation is covered by the Privacy Act;</li>
+    <li>a computer program makes the decision, or does something substantially and directly related to making it;</li>
+    <li>the decision could reasonably be expected to significantly affect an individual’s rights or interests; and</li>
+    <li>personal information about the individual is used in the operation of the program.</li>
+  </ul>
+  <p>The legislation gives examples of decisions that can significantly affect people, such as decisions about benefits or entitlements, rights under a contract or agreement, and access to significant services or support. In practice, this often includes credit and lending decisions, insurance pricing and claims, recruitment screening, fraud blocks and account suspensions. See how this applies in <a href="/industries/">financial services, healthcare, HR and retail</a>.</p>
+
+  <h2>What does the change not require?</h2>
+  <ul>
+    <li><strong>It is not an AI certification.</strong> There is no licence or certificate to obtain by December 2026.</li>
+    <li><strong>It does not ban automated decisions.</strong> Organisations can keep using them, with appropriate transparency.</li>
+    <li><strong>It is not limited to “AI”.</strong> Rules engines and scoring models can be relevant even if nobody calls them AI.</li>
+    <li><strong>A person in the loop does not automatically take a decision out of scope.</strong> A program that substantially supports a human decision can still count.</li>
+  </ul>
+
+  <h2>What else did the 2024 amendments introduce?</h2>
+  <p>The same Act made other changes to Australian privacy law, including a statutory tort for serious invasions of privacy, a requirement for the Office of the Australian Information Commissioner (OAIC) to develop a Children’s Online Privacy Code, new civil penalty tiers and greater enforcement powers. These matter for governance programs too, but this article focuses on automated decisions.</p>
+
+  <h2>How should organisations prepare?</h2>
+  <ol>
+    <li><strong>List your automated decisions.</strong> Include vendor platforms and rules engines, not only machine learning. Our <a href="/insights/how-to-build-an-ai-register/">AI register guide</a> explains what to record.</li>
+    <li><strong>Assess each decision.</strong> Decide whether it is solely automated, substantially supported, or only minor administrative help, and whether it could significantly affect people. The free <a href="/automated-decision-scope-check/">automated decision scope check</a> walks through the questions.</li>
+    <li><strong>Map the personal information used.</strong> Record the kinds of information each program relies on, including inferred data.</li>
+    <li><strong>Update your privacy policy.</strong> Our guide to <a href="/insights/app-1-7-automated-decision-privacy-policy/">what APP 1.7 requires in a privacy policy</a> covers the wording in detail.</li>
+    <li><strong>Strengthen oversight.</strong> Check that people can ask questions, request review and complain, and that staff can explain and override decisions.</li>
+  </ol>
+  <div class="callout warn">This is general information based on the amendments as passed. Confirm how they apply to your organisation with an Australian-qualified lawyer and check the OAIC’s guidance for updates.</div>
+
+  <h2>Questions people ask</h2>
+  <Faq items={faqs} />
+</Article>

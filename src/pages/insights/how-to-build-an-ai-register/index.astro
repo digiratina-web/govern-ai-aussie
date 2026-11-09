@@ -1,0 +1,52 @@
+---
+import Article from '../../../layouts/Article.astro';
+---
+<Article
+  keywords={['AI register', 'AI inventory', 'AI use case register template', 'AI asset register', 'AI governance framework']}
+  seoTitle="How to Build an AI Register | Govern AI Aussie"
+  title="How to build an AI register: a practical guide"
+  section="Practical guide"
+  published="2026-11-06"
+  description="An AI register lists every AI and automated decision system you use. Here are the fields to capture, who should own it and how to keep it current."
+  intro="It is difficult to govern AI use that you cannot see. An AI register, sometimes called an AI inventory, is a single list of the AI tools and automated decision systems your organisation uses, and it underpins almost every other governance control."
+  takeaways={[
+    'An AI register is a living list of AI tools, models and automated decision systems, with an owner for each.',
+    'Include vendor tools, AI features in existing software and rules engines, not only systems labelled as AI.',
+    'Capture enough to assess risk: purpose, data used, decision role, impact on people and oversight.',
+    'It is the fastest way to identify decisions that may need disclosure from 10 December 2026.',
+  ]}
+  related={['/insights/app-1-7-automated-decision-privacy-policy/', '/insights/shadow-ai-staff-generative-ai/', '/insights/ai-policy-essentials/', '/insights/ai-governance-checklist/']}>
+  <h2>What to include</h2>
+  <p>Keep it practical. A spreadsheet is a perfectly good start. These fields cover most needs:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>System or use case</td><td>Credit application pre-assessment</td></tr>
+        <tr><td>Business owner</td><td>Head of Lending</td></tr>
+        <tr><td>Vendor / model</td><td>Third-party decisioning platform</td></tr>
+        <tr><td>Purpose</td><td>Score applications and automatically decline those below a set threshold</td></tr>
+        <tr><td>Personal information used</td><td>Identity, income, expenses, credit report data</td></tr>
+        <tr><td>Sensitive information?</td><td>No</td></tr>
+        <tr><td>Decision role</td><td>Makes decision / substantially supports / minor help</td></tr>
+        <tr><td>Impact on individuals</td><td>High: affects access to credit</td></tr>
+        <tr><td>Human oversight</td><td>Declines reviewed on request; overrides logged</td></tr>
+        <tr><td>Disclosed in privacy policy?</td><td>To be updated before 10 Dec 2026</td></tr>
+        <tr><td>Last reviewed / next review</td><td>Nov 2026 / May 2027</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Building the register</h2>
+  <ol>
+    <li><strong>Agree what counts.</strong> Define “AI and automated decision systems” broadly: machine learning models, generative AI, scoring and rules engines, and AI features in SaaS products.</li>
+    <li><strong>Collect.</strong> Ask each business unit, check procurement and SaaS records, and include staff use of public tools (see <a href="/insights/shadow-ai-staff-generative-ai/">shadow AI</a>).</li>
+    <li><strong>Assign owners.</strong> Every entry needs a named business owner, not just IT.</li>
+    <li><strong>Rate impact.</strong> Flag systems that affect people’s rights, money, jobs, health or access to services. These need deeper assessment.</li>
+    <li><strong>Link to actions.</strong> Use the register to drive updates to your privacy policy, <a href="/insights/ai-vendor-due-diligence-questions/">vendor reviews</a> and monitoring.</li>
+    <li><strong>Keep it alive.</strong> Make registration part of procurement and change management, and review it at least twice a year.</li>
+  </ol>
+
+  <h2>Who should own it?</h2>
+  <p>Usually a central function maintains the register, such as risk, privacy or a cross-functional AI governance group. It while business owners keep their entries accurate. Senior leadership should see a summary of high-impact systems regularly.</p>
+</Article>

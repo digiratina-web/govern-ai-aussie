@@ -1,0 +1,25 @@
+---
+import { getCrumbs } from '../data/site';
+interface Props { eyebrow?: string; title: string; lead?: string; crumb?: string; showCrumbs?: boolean }
+const { eyebrow, title, lead, crumb, showCrumbs = true } = Astro.props;
+const crumbs = getCrumbs(Astro.url.pathname, crumb);
+---
+<section class="pagehero on-dark">
+  <div class="rings" aria-hidden="true"></div>
+  <div class="wrap">
+    {showCrumbs && crumbs.length > 1 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((c, i) => i === crumbs.length - 1
+            ? <li><span aria-current="page">{c.name}</span></li>
+            : <li><a href={c.url}>{c.name}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <span class="eyebrow lined" data-reveal>{eyebrow}</span>}
+    <h1 data-reveal style="--d:60ms">{title}</h1>
+    {lead && <p data-reveal style="--d:120ms">{lead}</p>}
+    <slot />
+  </div>
+  <div class="hero-bar" aria-hidden="true"></div>
+</section>
