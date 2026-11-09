@@ -1,0 +1,4 @@
+Web3Forms access key has been configured in src/pages/contact/index.astro.
+Confirm the recipient address in your Web3Forms dashboard is info@digiratina.com and complete any verification.
+Run npm install then npm run build; deploy to Netlify.
+Submit a test enquiry on https://govern-ai-aussie.com/contact/ and confirm delivery.
