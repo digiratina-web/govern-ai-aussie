@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Set PUBLIC_SITE_URL in Netlify (Site configuration → Environment variables) to the live HTTPS domain.
-const site = (process.env.PUBLIC_SITE_URL || 'https://govern-ai-aussie.com').replace(/\/$/, '');
+const site = (process.env.PUBLIC_SITE_URL || 'https://www.govern-ai-aussie.com').replace(/\/$/, '');
 
 // Date each page's content last changed meaningfully (YYYY-MM-DD).
 // Update the entry when you edit a page, so search engines see an accurate <lastmod>.
