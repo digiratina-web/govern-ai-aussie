@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import { FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY, AREA_SERVED } from '../../data/site';
 
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 const orgId = `${site.toString().replace(/\/$/, '')}/#organization`;
 const packages = [
   { tag: 'STARTER', title: 'AI Governance Quick Scan', text: 'A focused review for organisations seeking an initial view of AI governance risks.', outputs: 'discovery session, high-level AI use inventory, key risk observations and a prioritised action summary.', price: 'Indicative starting price: AUD 1,950', priceValue: 1950 },
@@ -90,6 +90,7 @@ const reviewAreas = ['AI inventories and ownership', 'Handling of personal infor
         {reviewAreas.map((r) => <li>{r}</li>)}
       </ul>
       <div class="callout">The right assessment scope depends on your <a href="/industries/">industry</a>, AI use cases and legal obligations. Legal interpretation or formal independent assurance can be provided with suitably qualified specialist partners where required.</div>
+      <p>Related guides: <a href="/insights/ai-governance-checklist/">AI governance checklist</a> · <a href="/insights/how-to-build-an-ai-register/">How to build an AI register</a> · <a href="/insights/app-1-7-automated-decision-privacy-policy/">APP 1.7 privacy policy guide</a> · <a href="/insights/ai-vendor-due-diligence-questions/">AI vendor due diligence questions</a> · <a href="/insights/iso-42001-australia/">ISO/IEC 42001 explained</a></p>
       <a class="btn" href="/contact/">Request a scoped proposal <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -98,7 +99,7 @@ const reviewAreas = ['AI inventories and ownership', 'Handling of personal infor
     <div class="wrap prose wide-section">
       <span class="eyebrow">Frequently asked questions</span>
       <h2>Questions Australian businesses ask</h2>
-      <Faq items={[...FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY]} />
+      <Faq items={[...FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY]} schema={false} />
     </div>
   </section>
 </Base>

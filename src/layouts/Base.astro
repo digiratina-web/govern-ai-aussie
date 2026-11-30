@@ -34,15 +34,11 @@ const {
   schema = [],
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 const siteUrl = site.toString().replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, site).toString();
 const ogImage = new URL(image, site).toString();
 const isHome = Astro.url.pathname === '/';
-
-if (import.meta.env.PROD && site.hostname === 'example.com' && Astro.url.pathname === '/') {
-  console.warn('\n⚠  PUBLIC_SITE_URL is not set. Canonical URLs, sitemap and schema use https://govern-ai-aussie.com.\n');
-}
 
 const orgId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
@@ -50,7 +46,7 @@ const crumbs = getCrumbs(Astro.url.pathname, crumb);
 
 const graph: Record<string, unknown>[] = [
   {
-    '@type': ['Organization', 'ProfessionalService'],
+    '@type': 'Organization',
     '@id': orgId,
     name: SITE_NAME,
     alternateName: 'GovernAI Aussie',

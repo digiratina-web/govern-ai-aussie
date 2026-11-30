@@ -4,7 +4,7 @@ import { ARTICLES, FAQ_CORE, FAQ_CERTIFY, FAQ_CUSTOMER_DATA, FAQ_INDUSTRIES, FAQ
 // llms-full.txt: the fuller companion to llms.txt. Plain text that AI assistants and answer
 // engines can read in one request: services, industries, FAQs, glossary and article summaries.
 export const GET: APIRoute = ({ site }) => {
-  const base = (site ?? new URL('https://govern-ai-aussie.com')).toString().replace(/\/$/, '');
+  const base = site!.toString().replace(/\/$/, '');
   const u = (p: string) => `${base}${p}`;
   const faqs = [FAQ_WHAT_IS, ...FAQ_CORE, FAQ_OVERSEAS, FAQ_CUSTOMER_DATA, FAQ_CERTIFY, ...FAQ_INDUSTRIES];
 

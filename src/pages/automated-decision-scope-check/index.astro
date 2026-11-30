@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 
 const steps = [
   {
@@ -42,7 +42,7 @@ const appSchema = {
 };
 ---
 <Base
-  title="Automated Decision Scope Check (Dec 2026) | Govern AI Aussie"
+  title="Automated Decision Privacy Act Check | Govern AI Aussie"
   description="Four questions to see whether an automated or AI-supported decision may need disclosing in your privacy policy from 10 December 2026. Free and private."
   crumb="Automated decision scope check"
   schema={[appSchema]}>
@@ -80,7 +80,7 @@ const appSchema = {
 
         <div class="sc-result" id="sc-result" hidden tabindex="-1">
           <span class="sc-badge" id="sc-badge"></span>
-          <h2 id="sc-title"></h2>
+          <h2 id="sc-title">Your result</h2>
           <p id="sc-summary"></p>
           <ul class="sc-why" id="sc-why"></ul>
           <div class="sc-next-steps">

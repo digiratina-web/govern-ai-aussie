@@ -5,7 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import { GLOSSARY as terms } from '../../data/site';
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 const pageUrl = new URL('/glossary/', site).toString();
 const schema = {
   '@type': 'DefinedTermSet',
