@@ -4,7 +4,7 @@
 `npm install` then `npm run dev`.
 
 ## Build and deploy
-Set `PUBLIC_SITE_URL` to your real HTTPS domain, then run `npm run build`. The site is hosted on Vercel and deploys from the GitHub repository (settings in `vercel.json`: build command `npm run build`, output directory `dist`). **Do not deploy the source ZIP as a manual upload.**
+Set `PUBLIC_SITE_URL` to your real HTTPS domain, then run `npm run build`. The site is hosted on Vercel and deploys from the GitHub repository (settings in `vercel.json`: build command `npm run build`, output directory `dist`). **Do not deploy the source ZIP as a manual upload.**and
 
 ## Contact form
 The contact form submits to Web3Forms (`https://api.web3forms.com/submit`) with the form name `govern-ai-aussie-contact` and a honeypot. See `WEB3FORMS-SETUP.txt`. In the Web3Forms dashboard, confirm the recipient is `info@digiratina.com` and that verification is complete. Test a real submission and confirm the visitor reaches the thank-you page.
