@@ -80,7 +80,7 @@ export const ARTICLES: ArticleMeta[] = [
     url: '/insights/app-1-7-automated-decision-privacy-policy/',
     tag: 'Privacy & regulation',
     title: 'APP 1.7 explained: what your privacy policy must say about automated decisions',
-    summary: 'The three things your privacy policy will need to cover from 10 December 2026, when they apply, and how to prepare the wording.',
+    summary: 'The three things your privacy policy must cover since 10 December 2026, when they apply, and how to prepare the wording.',
     date: '2026-11-06',
     readMins: 4,
     featured: true,
@@ -122,7 +122,7 @@ export const ARTICLES: ArticleMeta[] = [
     url: '/insights/december-2026-automated-decisions/',
     tag: 'Regulatory update',
     title: 'Australia’s December 2026 automated decision-making changes',
-    summary: 'An overview of the Privacy Act changes starting 10 December 2026: what is changing, who is affected and how to prepare.',
+    summary: 'An overview of the Privacy Act changes that started on 10 December 2026: what changed, who is affected and what to do now.',
     date: '2026-10-30',
     readMins: 4,
     featured: true,
@@ -149,8 +149,8 @@ export type FaqItem = { q: string; a: string };
 
 export const FAQ_CORE: FaqItem[] = [
   {
-    q: 'Does every Australian business need AI certification by December 2026?',
-    a: 'No. The December changes concern specified disclosures in privacy policies for certain automated decisions; they do not create a universal AI certification requirement.',
+    q: 'Do the December 2026 changes require every Australian business to get AI certification?',
+    a: 'No. The December 2026 changes concern specified disclosures in privacy policies for certain automated decisions; they do not create a universal AI certification requirement.',
   },
   {
     q: 'What does an AI governance assessment cover?',
@@ -206,7 +206,7 @@ export const INDUSTRIES: Industry[] = [
     short: 'Credit, fraud, insurance and collections decisions that affect access to financial services.',
     icon: 'bank',
     intro:
-      'Lenders, banks, insurers and super funds often rely on models and rules engines for decisions that directly affect customers. These are among the use cases most likely to need a closer look as new transparency requirements for automated decisions take effect in December 2026.',
+      'Lenders, banks, insurers and super funds often rely on models and rules engines for decisions that directly affect customers. These are among the use cases most likely to need a closer look under the transparency requirements for automated decisions that took effect in December 2026.',
     decisions: [
       'Credit and loan approvals, limits and pricing',
       'Fraud and anti-money laundering alerts that block or delay transactions',
@@ -214,7 +214,7 @@ export const INDUSTRIES: Industry[] = [
       'Hardship, collections and account closure decisions',
     ],
     considerations: [
-      'Privacy Act obligations, including disclosure of relevant automated decisions from 10 December 2026',
+      'Privacy Act obligations, including disclosure of relevant automated decisions since 10 December 2026',
       'Existing responsible lending, insurance and consumer protection obligations',
       'Regulator expectations on AI governance, operational risk and information security such as those of ASIC and APRA',
       'Explainability for customers, complaints handling and external dispute resolution',
@@ -309,7 +309,7 @@ export const INDUSTRIES: Industry[] = [
 export const FAQ_INDUSTRIES: FaqItem[] = [
   {
     q: 'Do the December 2026 changes apply to every business in these industries?',
-    a: 'No. They apply to organisations covered by the Privacy Act that use computer programs to make, or substantially and directly support, decisions that could reasonably be expected to significantly affect individuals’ rights or interests using personal information. Whether a specific decision is in scope needs case-by-case assessment.',
+    a: 'No. They apply to organisations and agencies covered by the Privacy Act that have arranged for computer programs to make decisions, or do things substantially and directly related to making them, where the decisions that could reasonably be expected to significantly affect individuals’ rights or interests using personal information. Whether a specific decision is in scope needs case-by-case assessment.',
   },
   {
     q: 'Our AI tools come from a vendor. Are we still responsible?',
@@ -331,7 +331,7 @@ export const GLOSSARY: Term[] = [
   { term: 'AI policy', def: 'An organisation’s rules for using AI. It usually covers approved tools, data handling, human oversight, accountability and incident reporting.', link: ['/insights/ai-policy-essentials/', 'AI policy essentials'] },
   { term: 'AI register (AI inventory)', def: 'A living list of the AI tools, models and automated decision systems an organisation uses, with an owner, purpose, data and risk rating for each.', link: ['/insights/how-to-build-an-ai-register/', 'How to build an AI register'] },
   { term: 'Algorithmic bias', def: 'Systematic errors in an AI system’s outputs that unfairly favour or disadvantage particular people or groups, often inherited from training data or design choices.' },
-  { term: 'APP 1.7', def: 'A new part of Australian Privacy Principle 1, commencing 10 December 2026, requiring privacy policies to describe certain decisions made or substantially supported by computer programs using personal information.', link: ['/insights/app-1-7-automated-decision-privacy-policy/', 'APP 1.7 explained'] },
+  { term: 'APP 1.7', def: 'Part of Australian Privacy Principle 1, in effect since 10 December 2026, requiring privacy policies to describe certain decisions that computer programs make, or do something substantially and directly related to making, using personal information.', link: ['/insights/app-1-7-automated-decision-privacy-policy/', 'APP 1.7 explained'] },
   { term: 'Australian Privacy Principles (APPs)', def: 'The 13 principles in the Privacy Act 1988 that govern how covered organisations and agencies collect, use, disclose, store and secure personal information.' },
   { term: 'Automated decision-making (ADM)', def: 'Using computer programs, such as rules engines, scoring models or AI, to make decisions, or to do things substantially and directly related to making them.', link: ['/automated-decision-scope-check/', 'Check if a decision is in scope'] },
   { term: 'Explainability', def: 'The ability to describe, in terms people can understand, why an AI system produced a particular output or decision.' },

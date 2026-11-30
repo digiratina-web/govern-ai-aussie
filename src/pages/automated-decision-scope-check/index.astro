@@ -14,12 +14,12 @@ const steps = [
     id: 'program',
     q: 'Does a computer program make the decision, or do something substantially and directly related to making it?',
     hint: 'This includes rules engines, scoring models, AI tools and automated workflows. A program that produces a score or recommendation that staff usually follow can be relevant, not only fully automated decisions.',
-    opts: [['full', 'Yes, it makes the decision'], ['support', 'Yes, it substantially supports the decision'], ['minor', 'No, it only provides minor administrative help']],
+    opts: [['full', 'Yes, it makes the decision'], ['support', 'Yes, it does something substantially and directly related to making the decision'], ['minor', 'No, it does neither']],
   },
   {
     id: 'impact',
     q: 'Could the decision reasonably be expected to significantly affect someone’s rights or interests?',
-    hint: 'Examples include decisions about benefits or entitlements, contractual rights, or access to significant services or support, such as credit, insurance, housing, employment, healthcare or essential services.',
+    hint: 'The legislation’s examples are a decision under an Act or legislative instrument to grant or refuse a benefit, a decision that affects rights under a contract, agreement or arrangement, and a decision that affects access to a significant service or support. Depending on the circumstances, decisions about credit, insurance, housing, employment, healthcare or essential services may be relevant.',
     opts: [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']],
   },
   {
@@ -32,24 +32,24 @@ const steps = [
 
 const appSchema = {
   '@type': 'WebApplication',
-  name: 'Automated Decision Scope Check (Australia, December 2026)',
+  name: 'Automated Decision Scope Check (Australia, APP 1.7)',
   url: new URL('/automated-decision-scope-check/', site).toString(),
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Any (web browser)',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'AUD' },
-  description: 'A four-question check that indicates whether an automated decision may need to be disclosed in an Australian privacy policy from 10 December 2026.',
+  description: 'A four-question check that indicates whether an automated decision may need to be described in an Australian privacy policy under APP 1.7.',
 };
 ---
 <Base
   title="Automated Decision Scope Check (Dec 2026) | Govern AI Aussie"
-  description="Four questions to see whether an automated or AI-supported decision may need disclosing in your privacy policy from 10 December 2026. Free and private."
+  description="Four questions to see whether an automated or AI-supported decision may need describing in your privacy policy under APP 1.7. Free and private."
   crumb="Automated decision scope check"
   schema={[appSchema]}>
   <PageHero
     eyebrow="Free self-assessment"
     title="Is your automated decision in scope?"
-    lead="Choose one decision your organisation automates, such as a credit approval, CV screening or a fraud alert. Then answer four questions to see whether it may need disclosing in your privacy policy from 10 December 2026." />
+    lead="Choose one decision your organisation automates, such as a credit approval, CV screening or a fraud alert. Then answer four questions to see whether it may need describing in your privacy policy under APP 1.7." />
 
   <section class="section">
     <div class="wrap" style="max-width:820px">
@@ -147,12 +147,12 @@ const appSchema = {
       why.push('Your organisation may not be covered by the Privacy Act. Check the exceptions for small businesses, as your position can change as the business grows.');
     } else if (a.program === 'minor' || a.impact === 'no' || a.personal === 'no') {
       level = 'unlikely';
-      if (a.program === 'minor') why.push('The program only gives minor administrative help rather than making or substantially supporting the decision.');
+      if (a.program === 'minor') why.push('The program neither makes the decision nor does anything substantially and directly related to making it.');
       if (a.impact === 'no') why.push('The decision is not expected to significantly affect the person’s rights or interests.');
       if (a.personal === 'no') why.push('No personal information about the individual is used by the program.');
     } else if ([a.covered, a.impact, a.personal].includes('unsure')) {
       level = 'possible';
-      why.push('A computer program makes or substantially supports the decision.');
+      why.push('A computer program makes the decision or does something substantially and directly related to making it.');
       if (a.covered === 'unsure') why.push('It’s unclear whether your organisation is covered by the Privacy Act.');
       if (a.impact === 'unsure') why.push('It’s unclear whether the decision significantly affects people. This is often the deciding factor.');
       if (a.personal === 'unsure') why.push('It’s unclear whether personal information is used.');
@@ -163,9 +163,9 @@ const appSchema = {
       why.push('Personal information about the individual is used.');
     }
     const copy = {
-      likely: { badge: 'Likely in scope', title: 'This decision is likely to need disclosure.', summary: 'Based on your answers, your privacy policy may need to describe this kind of decision and the personal information used, from 10 December 2026.', steps: ['List every decision like this one across your organisation.', 'Record the kinds of personal information each program uses.', 'Draft wording for your privacy policy and have it reviewed by legal counsel.', 'Check human review, explanation and complaint pathways for affected people.'] },
-      possible: { badge: 'Possibly in scope', title: 'This decision may be in scope and needs a closer look.', summary: 'Some answers were uncertain, and those details usually decide the outcome. Clarify them before 10 December 2026.', steps: ['Confirm your Privacy Act coverage and the actual impact of the decision.', 'Map the data the program uses, including inferred data.', 'Document your reasoning either way. This is good governance practice.', 'Get advice on borderline decisions.'] },
-      unlikely: { badge: 'Unlikely in scope', title: 'This decision is unlikely to be in scope.', summary: 'Based on your answers, this particular decision may not trigger the new disclosure requirement. Good AI governance still matters for trust, security and other obligations.', steps: ['Record why you reached this view, and revisit it if the system changes.', 'Check your other automated decisions, as the outcome may differ.', 'Keep an AI register so new uses are assessed early.'] },
+      likely: { badge: 'Likely in scope', title: 'This decision is likely to need disclosure.', summary: 'Based on your answers, your privacy policy may need to describe this kind of decision and the personal information used.', steps: ['List every decision like this one across your organisation.', 'Record the kinds of personal information each program uses.', 'Draft wording for your privacy policy and have it reviewed by legal counsel.', 'As good practice (not a requirement of APP 1.7), check human review, explanation and complaint pathways for affected people.'] },
+      possible: { badge: 'Possibly in scope', title: 'This decision may be in scope and needs a closer look.', summary: 'Some answers were uncertain, and those details usually decide the outcome. Clarify them as soon as you can.', steps: ['Confirm your Privacy Act coverage and the actual impact of the decision.', 'Map the data the program uses, including inferred data.', 'Document your reasoning either way. This is good governance practice.', 'Get advice on borderline decisions.'] },
+      unlikely: { badge: 'Unlikely in scope', title: 'This decision is unlikely to be in scope.', summary: 'Based on your answers, this particular decision may not trigger the APP 1.7 disclosure requirement. Good AI governance still matters for trust, security and other obligations.', steps: ['Record why you reached this view, and revisit it if the system changes.', 'Check your other automated decisions, as the outcome may differ.', 'Keep an AI register so new uses are assessed early.'] },
     }[level];
     (document.getElementById('sc-badge') as HTMLElement).textContent = copy.badge;
     (document.getElementById('sc-title') as HTMLElement).textContent = copy.title;
