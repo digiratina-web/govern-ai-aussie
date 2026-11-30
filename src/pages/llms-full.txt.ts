@@ -16,7 +16,7 @@ Website: ${u('/')}
 Contact: ${u('/contact/')}
 
 ## The December 2026 change in brief
-Since 10 December 2026, amendments to the Privacy Act 1988 (Cth) made by the Privacy and Other Legislation Amendment Act 2024 have added Australian Privacy Principles 1.7 to 1.9. Organisations and agencies covered by the Privacy Act (APP entities) must have privacy policies that describe certain automated decisions. In broad terms this applies where the entity has arranged for a computer program to make, or do something substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual's rights or interests, and personal information about the individual is used. The privacy policy must describe the kinds of personal information used and the kinds of decisions involved. It is not a universal AI certification requirement.
+From 10 December 2026, amendments to the Privacy Act 1988 (Cth) made by the Privacy and Other Legislation Amendment Act 2024 add Australian Privacy Principles 1.7 to 1.9. Organisations covered by the Privacy Act will need their privacy policies to describe certain automated decisions. In broad terms this applies where a computer program makes, or does something substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual's rights or interests, and personal information about the individual is used. The privacy policy must describe the kinds of personal information used and the kinds of decisions involved. It is not a universal AI certification requirement.
 Free scope check: ${u('/automated-decision-scope-check/')}
 
 ## Services
