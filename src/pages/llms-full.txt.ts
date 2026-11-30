@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# Govern AI Aussie: full reference
 
-> Govern AI Aussie is an AI governance initiative for Australian organisations, run by ${DIGIRATINA.name} (${DIGIRATINA.address.addressLocality}). It provides AI readiness and risk assessments, governance frameworks and policies, privacy and compliance awareness, and responsible AI implementation. Content is general information, not legal advice.
+> Govern AI Aussie is an AI governance consultancy for Australian organisations. It is a ${DIGIRATINA.name} company (${DIGIRATINA.address.addressLocality}), and its services are delivered by ${DIGIRATINA.name}. It provides AI readiness and risk assessments, governance frameworks and policies, privacy and compliance awareness, and responsible AI implementation. Content is general information, not legal advice.
 
 Website: ${u('/')}
 Contact: ${u('/contact/')}

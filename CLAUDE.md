@@ -5,7 +5,7 @@ Claude reads this file at the start of every session. Follow it strictly.
 ## 1. What this project is
 Govern AI Aussie is a lead-generation website for an AI governance consultancy serving
 Australian organisations. Tagline: "Responsible AI. Confident Business."
-It is an initiative of Digiratina Technology Solutions (Singapore) and draws on its engineering
+It is a Digiratina Technology Solutions (Singapore) company, its services are delivered by Digiratina, and it draws on Digiratina's engineering
 expertise. It is NOT an independently certified Australian AI compliance authority, and the
 site must never imply that it is.
 

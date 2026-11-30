@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site }) => {
   const faqs = [...FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY, ...FAQ_INDUSTRIES].map((f) => `- **${f.q}** ${f.a}`).join('\n');
   const body = `# Govern AI Aussie
 
-> Govern AI Aussie helps Australian businesses with practical AI governance: AI readiness and risk assessments, governance frameworks and policies, privacy and compliance awareness, and responsible AI implementation. It is an initiative by Digiratina Technology Solutions (Singapore) and draws on its software engineering capabilities. Content is general information, not legal advice.
+> Govern AI Aussie helps Australian businesses with practical AI governance: AI readiness and risk assessments, governance frameworks and policies, privacy and compliance awareness, and responsible AI implementation. It is a Digiratina Technology Solutions company (Singapore); its services are delivered by Digiratina and draw on its software engineering capabilities. Content is general information, not legal advice.
 
 Key facts:
 - Audience: Australian organisations adopting or using AI.
