@@ -12,7 +12,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Key facts:
 - Audience: Australian organisations adopting or using AI.
-- From 10 December 2026, amendments to the Australian Privacy Act introduce transparency requirements for privacy policies for certain automated decisions involving personal information. This is not a universal AI certification requirement.
+- Since 10 December 2026, amendments to the Australian Privacy Act have added transparency requirements for privacy policies for certain automated decisions involving personal information. This is not a universal AI certification requirement.
 - ISO/IEC 42001 is an international AI management system standard; it is not generally mandatory in Australia.
 - Govern AI Aussie's assessments are advisory and technical; it does not certify legal compliance.
 - Services: AI Governance Quick Scan (indicative starting price AUD 1,950), AI Readiness & Risk Assessment (scoped quotation), Implementation & Governance Support (project or retainer quotation).
@@ -21,7 +21,7 @@ Key facts:
 - [Services](${u('/services/')}): AI governance quick scans, risk assessments and implementation support.
 - [Industries](${u('/industries/')}): AI governance for financial services, healthcare and aged care, HR and recruitment, and retail.
 - [Australian AI rules](${u('/australian-ai-regulations/')}): Overview of Australia's AI governance landscape and the December 2026 changes.
-- [Automated decision scope check](${u('/automated-decision-scope-check/')}): Free four-question tool indicating whether a decision may need disclosure under APP 1.7 from 10 December 2026.
+- [Automated decision scope check](${u('/automated-decision-scope-check/')}): Free four-question tool indicating whether a decision may need disclosure under APP 1.7.
 - [Readiness checker](${u('/readiness-checker/')}): Free six-question self-assessment, tailored by industry; answers stay in the browser.
 - [Glossary](${u('/glossary/')}): Plain-English definitions of AI governance terms (APP 1.7, ADM, AI register, ISO/IEC 42001, shadow AI and more).
 - [About](${u('/about/')}): Who we are and how we work.
