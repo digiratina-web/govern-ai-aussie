@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Set PUBLIC_SITE_URL in Vercel (Project Settings → Environment Variables) to the live HTTPS domain.
 const site = (process.env.PUBLIC_SITE_URL || 'https://www.govern-ai-aussie.com').replace(/\/$/, '');
+if (!process.env.PUBLIC_SITE_URL) console.warn(`PUBLIC_SITE_URL is not set; canonical URLs, sitemap and schema use ${site}`);
 
 // Date each page's content last changed meaningfully (YYYY-MM-DD).
 // Update the entry when you edit a page, so search engines see an accurate <lastmod>.

@@ -3,7 +3,7 @@ import { ARTICLES, FAQ_CORE, FAQ_CERTIFY, FAQ_CUSTOMER_DATA, INDUSTRIES, FAQ_IND
 
 // llms.txt: a plain language summary for AI assistants and answer engines (GEO).
 export const GET: APIRoute = ({ site }) => {
-  const base = (site ?? new URL('https://govern-ai-aussie.com')).toString().replace(/\/$/, '');
+  const base = site!.toString().replace(/\/$/, '');
   const u = (p: string) => `${base}${p}`;
   const faqs = [...FAQ_CORE, FAQ_CUSTOMER_DATA, FAQ_CERTIFY, ...FAQ_INDUSTRIES].map((f) => `- **${f.q}** ${f.a}`).join('\n');
   const body = `# Govern AI Aussie

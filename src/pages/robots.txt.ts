@@ -14,7 +14,7 @@ const AI_CRAWLERS = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site ?? new URL('https://govern-ai-aussie.com')).toString().replace(/\/$/, '');
+  const base = site!.toString().replace(/\/$/, '');
   const body = `User-agent: *
 Allow: /
 

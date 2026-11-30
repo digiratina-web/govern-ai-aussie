@@ -5,7 +5,15 @@ import Faq from '../../components/Faq.astro';
 import IndustryIcon from '../../components/IndustryIcon.astro';
 import { INDUSTRIES, FAQ_INDUSTRIES } from '../../data/site';
 
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+// Related guides shown under each industry, for internal linking.
+const GUIDES: Record<string, [string, string][]> = {
+  'financial-services': [['/insights/app-1-7-automated-decision-privacy-policy/', 'APP 1.7 privacy policy guide'], ['/insights/ai-vendor-due-diligence-questions/', 'AI vendor due diligence questions']],
+  'healthcare-aged-care': [['/insights/shadow-ai-staff-generative-ai/', 'Managing shadow AI'], ['/insights/how-to-build-an-ai-register/', 'How to build an AI register']],
+  'hr-recruitment': [['/insights/ai-vendor-due-diligence-questions/', 'AI vendor due diligence questions'], ['/insights/app-1-7-automated-decision-privacy-policy/', 'APP 1.7 privacy policy guide']],
+  'retail-ecommerce': [['/insights/app-1-7-automated-decision-privacy-policy/', 'APP 1.7 privacy policy guide'], ['/insights/ai-policy-essentials/', 'What an AI policy should include']],
+};
+
+const site = Astro.site!;
 const base = site.toString().replace(/\/$/, '');
 const orgId = `${base}/#organization`;
 const pageUrl = new URL('/industries/', site).toString();
@@ -81,6 +89,7 @@ const schema = [
           <div class="tile ind-card help" data-reveal style="--d:180ms">
             <h3>How we help</h3>
             <ul class="ind-list check">{ind.help.map((d) => <li>{d}</li>)}</ul>
+            {GUIDES[ind.id] && <p class="small">Related guides: {GUIDES[ind.id].map(([href, label], i) => <>{i > 0 && ' · '}<a href={href}>{label}</a></>)}</p>}
             <a class="btn" href="/contact/">Discuss your requirements <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
