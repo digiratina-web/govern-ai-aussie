@@ -4,10 +4,10 @@
 `npm install` then `npm run dev`.
 
 ## Build and deploy
-Set `PUBLIC_SITE_URL` to your real HTTPS domain, then run `npm run build`. Deploy via Git repository on Netlify (build command `npm run build`, publish directory `dist`). **Do not deploy the source ZIP as a manual Netlify drag-and-drop deployment.**
+Set `PUBLIC_SITE_URL` to your real HTTPS domain, then run `npm run build`. The site is hosted on Vercel and deploys from the GitHub repository (settings in `vercel.json`: build command `npm run build`, output directory `dist`). **Do not deploy the source ZIP as a manual upload.**
 
 ## Contact form
-The contact form is configured for Netlify Forms with the form name `govern-ai-aussie-contact` and a honeypot. Once deployed, verify form detection in Netlify Forms, then configure **Forms → Notifications → Email** to send new submission alerts to `info@digiratina.com`. A notification is not automatically configured by the source code. Test a real submission and confirmation page.
+The contact form submits to Web3Forms (`https://api.web3forms.com/submit`) with the form name `govern-ai-aussie-contact` and a honeypot. See `WEB3FORMS-SETUP.txt`. In the Web3Forms dashboard, confirm the recipient is `info@digiratina.com` and that verification is complete. Test a real submission and confirm the visitor reaches the thank-you page.
 
 ## Launch checks
 - Set the actual domain in `PUBLIC_SITE_URL`; placeholder `https://example.com` must not be used for launch.
@@ -35,7 +35,7 @@ The approved kangaroo motif is included in `public/kangaroo-mark.png` and displa
 - Fonts are self-hosted via `@fontsource-variable` (no Google Fonts request).
 
 ## SEO / GEO
-- Set `PUBLIC_SITE_URL` in Netlify → Site configuration → Environment variables. The build prints a warning while it is unset.
+- Set `PUBLIC_SITE_URL` in Vercel → Project Settings → Environment Variables. The build prints a warning while it is unset.
 - `/llms.txt` summarises the business for AI assistants and answer engines.
 - The thank-you and 404 pages are `noindex` and excluded from the sitemap.
 - Validate structured data with Google's Rich Results Test after launch.
