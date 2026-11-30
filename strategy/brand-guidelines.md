@@ -5,7 +5,7 @@ Items marked [CONFIRM] were inferred from the site and need the owner's approval
 ## Name and positioning
 - Name: Govern AI Aussie. Tagline: "Responsible AI. Confident Business."
 - Positioning: practical AI governance for Australian organisations, backed by Digiratina's engineering expertise.
-- It is an initiative of Digiratina Technology Solutions. It is not an independent certification authority.
+- It is a Digiratina Technology Solutions company, and its services are delivered by Digiratina. It is not an independent certification authority.
 
 ## Principles (from the About page)
 1. Clarity before complexity: explain real issues in language decision-makers can use.
