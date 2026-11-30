@@ -2,7 +2,7 @@
 
 How search, AI discoverability and measurement are set up on this site, and what to do each month.
 
-## 1. Environment variables (Netlify → Site configuration → Environment variables)
+## 1. Environment variables (Vercel → Project Settings → Environment Variables)
 
 | Variable | Required | Example | Purpose |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Pushed to `window.dataLayer`, or sent with `gtag('event')` when GA4 is loaded di
 
 | Event | Where | Use as |
 |---|---|---|
-| `generate_lead` | `/contact/thank-you/` (only reached after a successful Netlify Forms submission) | **Primary conversion** |
+| `generate_lead` | `/contact/thank-you/` (only reached after a successful Web3Forms submission) | **Primary conversion** |
 | `contact_form_submit` | Contact form submit | Secondary or diagnostic |
 | `scope_check_complete` | Scope check result (`result`: likely, possible or unlikely) | Engagement |
 | `readiness_check_complete` | Readiness checker result (`score`, `level`, `industry`) | Engagement |
@@ -57,7 +57,7 @@ In GA4 (Admin → Events), mark `generate_lead` as a key event. With GTM, create
   - FAQPage where FAQs are visible. Google now shows FAQ rich results mainly for government and health sites, but the markup is valid and helps other search and AI engines.
 - **No Person schema** is used because no team profiles are published. Add Person schema with real names and credentials when author bios exist; it strengthens E-E-A-T.
 - **llms.txt** and **llms-full.txt** are plain-text summaries for AI assistants. They are optional and are **not** a Google ranking factor; Google uses the normal HTML pages.
-- **Performance:** static HTML, self-hosted fonts with preload, responsive WebP images, small scoped JavaScript, and long-cache headers for `/_astro/*` in `netlify.toml`. Lighthouse mobile scores 98 to 100 on performance, with CLS of 0.
+- **Performance:** static HTML, self-hosted fonts with preload, responsive WebP images, small scoped JavaScript, and long-cache headers for `/_astro/*` in `vercel.json`. Lighthouse mobile scores 98 to 100 on performance, with CLS of 0.
 
 ## 6. Keyword map (one primary topic per page, to avoid cannibalisation)
 
