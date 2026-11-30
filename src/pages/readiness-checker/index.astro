@@ -12,7 +12,7 @@ const qs: [string, string][] = [
   ['Do you review AI vendors, security, performance and incidents?', 'Monitoring and vendors'],
 ];
 const opts: [string, string][] = [['2', 'Yes'], ['1', 'Partly'], ['0', 'Not yet']];
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 const appSchema = {
   '@type': 'WebApplication',
   name: 'AI Governance Readiness Checker',
@@ -75,7 +75,7 @@ const appSchema = {
           </div>
           <p><b>Suggested review areas:</b> <span id="rc-gaps"></span>.</p>
           <div id="rc-ind-box" class="rc-ind-box" hidden>
-            <h3 id="rc-ind-title"></h3>
+            <h3 id="rc-ind-title">For your industry</h3>
             <p class="small" style="margin-bottom:10px">Automated decisions commonly worth reviewing in your sector:</p>
             <ul id="rc-ind-list"></ul>
             <a id="rc-ind-link" href="/industries/">See full industry guidance <span aria-hidden="true">→</span></a>

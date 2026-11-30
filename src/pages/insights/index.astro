@@ -2,14 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { ARTICLES, formatDate } from '../../data/site';
-const site = Astro.site ?? new URL('https://govern-ai-aussie.com');
+const site = Astro.site!;
 const listSchema = {
   '@type': 'ItemList',
   name: 'Govern AI Aussie insights',
   itemListElement: ARTICLES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.url, site).toString(), name: a.title })),
 };
 ---
-<Base title="Australian AI Governance Insights & Updates | Govern AI Aussie" description="Practical guides on Australian AI governance: APP 1.7 automated decisions, AI registers, AI policies, shadow AI, vendor due diligence and ISO 42001." schema={[listSchema]}>
+<Base title="AI Governance Insights and Guides | Govern AI Aussie" description="Practical guides on Australian AI governance: APP 1.7 automated decisions, AI registers, AI policies, shadow AI, vendor due diligence and ISO 42001." schema={[listSchema]}>
   <PageHero eyebrow="Insights & updates" title="Insights and practical guides" lead="Australian regulatory developments, practical governance guides and useful questions for decision-makers.">
     <div class="actions"><a class="btn ghost" href="/glossary/">AI governance glossary <span class="arr right" aria-hidden="true">→</span></a><a class="btn ghost" href="/automated-decision-scope-check/">Decision scope check <span class="arr right" aria-hidden="true">→</span></a></div>
   </PageHero>
