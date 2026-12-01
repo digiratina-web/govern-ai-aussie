@@ -28,6 +28,7 @@ const LAST_MODIFIED = {
   '/insights/december-2026-automated-decisions/': '2026-11-06',
   '/insights/ai-governance-checklist/': '2026-11-06',
   '/insights/iso-42001-australia/': '2026-11-06',
+  '/insights/nist-ai-rmf-vs-iso-42001/': '2026-11-30',
 };
 
 export default defineConfig({

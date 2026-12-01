@@ -1,0 +1,98 @@
+---
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+const faqs = [
+  { q: 'Can an organisation be certified against the NIST AI RMF?', a: 'NIST describes the AI RMF as intended for voluntary use, and the AI RMF materials on nist.gov do not describe a certification scheme for organisations. Organisations can document how they apply it. If a customer asks for an independently certified AI management system, ISO/IEC 42001 is the relevant standard of the two. If anyone offers a NIST AI RMF “certificate”, ask who issued it and on what basis.' },
+  { q: 'Is the NIST AI RMF relevant if we are not a US organisation?', a: 'It can be. NIST describes the framework as non-sector-specific and use-case agnostic, and it can be downloaded from nist.gov. Non-US organisations can use it as a practical risk method, and it can be especially useful when you work with US customers or partners who already know it. It does not replace Australian legal obligations.' },
+  { q: 'Do we need both frameworks?', a: 'Not necessarily. Some organisations pick one as their main reference and borrow from the other where it helps, for example using the NIST functions to structure risk work inside an ISO/IEC 42001 management system. Smaller organisations can start with an AI register, policy and risk review before adopting either.' },
+];
+---
+<Article
+  seoTitle="NIST AI RMF vs ISO 42001: Which Should You Use?"
+  title="NIST AI RMF vs ISO/IEC 42001: which AI governance framework suits your organisation?"
+  section="Standards explained"
+  published="2026-11-30"
+  keywords={['NIST AI RMF vs ISO 42001', 'NIST AI Risk Management Framework Australia', 'ISO 42001 vs NIST AI RMF', 'AI risk management framework', 'choosing an AI governance framework']}
+  description="NIST AI RMF vs ISO 42001: how the two AI governance frameworks differ, when each suits an Australian organisation and how to use them together."
+  intro="The NIST AI Risk Management Framework and ISO/IEC 42001 are two frameworks organisations may consider when they formalise AI governance. They do different jobs. This guide compares them in plain terms and helps you decide where to start."
+  takeaways={[
+    'The NIST AI RMF is voluntary guidance, and ISO/IEC 42001 is a standard organisations choose to adopt. Neither replaces Australian legal obligations such as the Privacy Act.',
+    'The NIST AI RMF is flexible risk management guidance built around four functions: Govern, Map, Measure and Manage.',
+    'ISO/IEC 42001 sets requirements for an AI management system, and organisations can seek certification against it from certification bodies. ISO itself does not issue certificates.',
+    'The two can work together: NIST as the working risk method, ISO/IEC 42001 as the management system around it.',
+  ]}
+  related={['/insights/iso-42001-australia/', '/insights/ai-governance-checklist/', '/insights/how-to-build-an-ai-register/', '/insights/ai-vendor-due-diligence-questions/']}>
+  <h2>The short answer</h2>
+  <p>The <strong>NIST AI RMF</strong> is voluntary, flexible guidance on how to identify and manage AI risk. You can adopt as much or as little of it as suits your use of AI. <strong>ISO/IEC 42001</strong> is a management system standard with formal requirements, and an organisation can be audited and certified against it.</p>
+  <p>In practice, the choice is rarely either/or. You can borrow from both: NIST for the day-to-day risk method, ISO/IEC 42001 for the structure, accountability and evidence that customers and auditors may expect.</p>
+
+  <h2>What is the NIST AI Risk Management Framework?</h2>
+  <p>The AI Risk Management Framework (AI RMF) is published by the US National Institute of Standards and Technology (NIST). Version 1.0 was released in January 2023. NIST describes it as intended for voluntary use, and as non-sector-specific and use-case agnostic, so it can be applied by organisations of different sizes and in different industries.</p>
+  <p>The core of the framework is organised into four functions, each broken down into categories and subcategories:</p>
+  <ul>
+    <li><strong>Govern:</strong> the policies, roles and culture for managing AI risk. NIST designs this as a cross-cutting function that informs the other three.</li>
+    <li><strong>Map:</strong> establishing the context for an AI system, including its purpose, users and the people it may affect, so risks can be framed.</li>
+    <li><strong>Measure:</strong> assessing and tracking identified risks using quantitative, qualitative or mixed methods.</li>
+    <li><strong>Manage:</strong> prioritising and acting on risks that have been mapped and measured, on a regular basis.</li>
+  </ul>
+  <p>NIST also publishes a companion Playbook with suggested actions, and a Generative AI Profile (NIST AI 600-1, released July 2024) that helps organisations identify risks specific to generative AI. NIST has said that version 1.0 of the framework is being revised, so check <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov</a> for the current version before relying on specific wording.</p>
+
+  <h2>What is ISO/IEC 42001?</h2>
+  <p>ISO/IEC 42001 is an international standard published by ISO and IEC in December 2023. It specifies requirements and provides guidance for establishing, implementing, maintaining and continually improving an <strong>AI management system</strong>, and it applies to any organisation, regardless of size, type or nature, that provides or uses products or services involving AI systems.</p>
+  <p>For what it covers, when it is worth pursuing and how certification works, see our guide to <a href="/insights/iso-42001-australia/">ISO/IEC 42001 and Australian AI guidance</a>.</p>
+
+  <h2>Side-by-side comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Aspect</th><th scope="col">NIST AI RMF</th><th scope="col">ISO/IEC 42001</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Publisher</th><td>US National Institute of Standards and Technology (NIST)</td><td>ISO and IEC (international standards bodies)</td></tr>
+        <tr><th scope="row">Type</th><td>Voluntary risk management guidance</td><td>Management system standard with formal requirements</td></tr>
+        <tr><th scope="row">Structure</th><td>Four functions (Govern, Map, Measure, Manage) with categories and subcategories, plus a Playbook and profiles</td><td>Requirements and guidance for establishing, implementing, maintaining and continually improving an AI management system</td></tr>
+        <tr><th scope="row">Certification</th><td>Voluntary guidance. NIST’s AI RMF pages do not describe a certification scheme. Organisations document how they apply it</td><td>Organisations can be certified by certification bodies. ISO itself does not certify</td></tr>
+        <tr><th scope="row">Evidence produced</th><td>Risk assessments, mapped contexts, measurement results and treatment decisions, in whatever form suits you</td><td>A documented management system that can be audited, with records showing it operates and improves over time</td></tr>
+        <tr><th scope="row">Effort</th><td>Can start small and scale. You choose which parts to apply</td><td>Often more effort, especially if you seek certification, because the system must meet the standard's requirements and be maintained for audit</td></tr>
+        <tr><th scope="row">Best fit</th><td>Teams wanting a practical risk method, or working with US-linked customers and partners</td><td>Organisations that need externally recognised evidence of AI governance, such as for tenders or major customers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Which one fits your organisation?</h2>
+  <ul>
+    <li><strong>A tender or customer asks for certification.</strong> ISO/IEC 42001 is the relevant choice, because it is a management system standard that organisations can seek certification against. Check exactly what the customer is asking for before committing.</li>
+    <li><strong>You work with US-linked customers or partners.</strong> Familiarity with the NIST AI RMF helps, because US-linked organisations may already use its language. Mapping your controls to the four functions can make questionnaires and due diligence easier.</li>
+    <li><strong>You are just starting with AI governance or are a smaller organisation.</strong> Start with the foundations before adopting either framework: an <a href="/insights/how-to-build-an-ai-register/">AI register</a>, a clear <a href="/insights/ai-policy-essentials/">AI policy</a> and a risk review of your highest-impact uses. These steps support both frameworks and let you grow into one later.</li>
+    <li><strong>You already run ISO management systems.</strong> If you operate ISO/IEC 27001 or similar, ISO/IEC 42001 may sit naturally alongside them, with NIST guidance used for the detailed risk work.</li>
+  </ul>
+
+  <h2>Using them together</h2>
+  <p>The two frameworks complement each other. One practical approach is to use ISO/IEC 42001 as the management system (who is accountable, how decisions are approved, how performance is reviewed) and the NIST functions as the working method for assessing individual AI systems within it.</p>
+  <p>Whichever you lean towards, the same foundations do most of the work:</p>
+  <ul>
+    <li><strong>An inventory.</strong> A current list of AI tools and automated decision systems, each with an owner. See <a href="/insights/how-to-build-an-ai-register/">how to build an AI register</a>.</li>
+    <li><strong>Clear roles.</strong> Named people accountable for approving, operating and reviewing AI use.</li>
+    <li><strong>Impact assessment.</strong> A consistent way to assess how a system could affect people, especially in decisions about money, jobs, health or access to services.</li>
+    <li><strong>Vendor controls.</strong> Due diligence on the third-party AI you buy or embed. Our <a href="/insights/ai-vendor-due-diligence-questions/">AI vendor due diligence questions</a> are a practical starting list.</li>
+    <li><strong>Monitoring.</strong> Regular checks that systems still perform as expected, with a path for issues and incidents.</li>
+  </ul>
+  <p>Build these once and you can describe them in NIST terms, ISO/IEC 42001 terms or both.</p>
+
+  <h2>Where Australian law and guidance fit</h2>
+  <p>Neither framework replaces your legal obligations. Organisations covered by the Privacy Act 1988 still need to meet the Australian Privacy Principles, and sector-specific rules may also apply. Following the NIST AI RMF or holding ISO/IEC 42001 certification does not confirm that you comply with Australian law.</p>
+  <p>For an overview of the legal landscape, see <a href="/australian-ai-regulations/">Australian AI regulations</a>. If you use AI or other automated systems to make decisions about people, read our guide to <a href="/insights/app-1-7-automated-decision-privacy-policy/">automated decisions and your privacy policy</a>.</p>
+
+  <h2>A practical starting point</h2>
+  <ol>
+    <li><strong>Find out what you use.</strong> Build or refresh your AI register, including AI features in existing software and staff use of public tools.</li>
+    <li><strong>Check what is being asked of you.</strong> Review tenders, contracts and customer questionnaires to see whether anyone requires certification or names a framework.</li>
+    <li><strong>Pick a primary reference.</strong> Choose ISO/IEC 42001 if you need certifiable evidence, or the NIST AI RMF if you mainly need a practical risk method. Borrow from the other as useful.</li>
+    <li><strong>Close the basic gaps.</strong> Work through our <a href="/insights/ai-governance-checklist/">AI governance checklist</a> to cover policy, ownership, vendor review and monitoring.</li>
+    <li><strong>Review high-impact systems first.</strong> Focus effort where AI affects people most, then extend the approach across the organisation.</li>
+  </ol>
+  <p>Our <a href="/readiness-checker/">AI governance readiness checker</a> gives a quick, indicative view of where you stand. For a structured review, our <a href="/services/">AI Governance Quick Scan or AI Readiness &amp; Risk Assessment</a> can help you prioritise, and you can <a href="/contact/">contact us</a> to talk through your situation. Govern AI Aussie does not issue ISO/IEC 42001 certification. Certification is carried out by certification bodies, not by ISO or by us.</p>
+
+  <div class="callout warn">This article is general information, not legal advice. It does not confirm that any organisation meets a framework, a standard or the law. Check the current versions published by NIST and ISO, and confirm how Australian law applies to your organisation with an Australian-qualified lawyer.</div>
+
+  <h2>Questions people ask</h2>
+  <Faq items={faqs} />
+</Article>

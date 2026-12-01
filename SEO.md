@@ -73,10 +73,11 @@ In GA4 (Admin → Events), mark `generate_lead` as a key event. With GTM, create
 | `/insights/app-1-7-automated-decision-privacy-policy/` | Informational (how-to) | APP 1.7 privacy policy | automated decision disclosure wording |
 | `/insights/ai-governance-checklist/` | Informational | AI governance checklist | AI governance framework Australia, responsible AI checklist |
 | `/insights/how-to-build-an-ai-register/` | Informational | AI register | AI inventory, AI use case register |
-| `/insights/ai-policy-essentials/` | Informational | AI policy template Australia | AI acceptable use policy, AI policy for business |
+| `/insights/ai-policy-essentials/` | Informational | AI policy for business | what an AI policy should include, AI acceptable use policy, AI governance policy |
 | `/insights/shadow-ai-staff-generative-ai/` | Informational | shadow AI | ChatGPT use at work, generative AI policy for staff |
 | `/insights/ai-vendor-due-diligence-questions/` | Informational | AI vendor due diligence | AI procurement checklist, third-party AI risk |
 | `/insights/iso-42001-australia/` | Informational | ISO 42001 Australia | ISO 42001 certification, AI management system |
+| `/insights/nist-ai-rmf-vs-iso-42001/` | Informational (comparison) | NIST AI RMF vs ISO 42001 | NIST AI Risk Management Framework Australia, ISO 42001 vs NIST AI RMF, AI risk management framework, choosing an AI governance framework |
 | `/glossary/` | Informational | AI governance glossary | AI governance terms, ADM definition |
 | `/about/` | Navigational | Govern AI Aussie | Digiratina AI governance |
 | `/contact/` | Transactional | contact AI governance consultant | book AI governance consultation |

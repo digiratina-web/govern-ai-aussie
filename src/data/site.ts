@@ -77,6 +77,14 @@ export type ArticleMeta = { url: string; tag: string; title: string; summary: st
 // Newest first. `featured` articles appear on the homepage.
 export const ARTICLES: ArticleMeta[] = [
   {
+    url: '/insights/nist-ai-rmf-vs-iso-42001/',
+    tag: 'Standards explained',
+    title: 'NIST AI RMF vs ISO/IEC 42001: which AI governance framework suits your organisation?',
+    summary: 'How the NIST AI Risk Management Framework and ISO/IEC 42001 differ, when each fits, and how to use them together.',
+    date: '2026-11-30',
+    readMins: 6,
+  },
+  {
     url: '/insights/app-1-7-automated-decision-privacy-policy/',
     tag: 'Privacy & regulation',
     title: 'APP 1.7 explained: what your privacy policy must say about automated decisions',
