@@ -3,6 +3,7 @@
 ## Development
 `npm install` then `npm run dev`.
 
+o
 ## Build and deploy
 Set `PUBLIC_SITE_URL` to your real HTTPS domain, then run `npm run build`. The site is hosted on Vercel and deploys from the GitHub repository (settings in `vercel.json`: build command `npm run build`, output directory `dist`). **Do not deploy the source ZIP as a manual upload.**and
 
