@@ -1,14 +1,18 @@
 ---
 /**
- * Analytics and search-engine verification. Nothing is output unless the matching
- * environment variable is set in Vercel (Project Settings → Environment Variables):
+ * Analytics, cookie consent and search-engine verification. Nothing is output unless the
+ * matching environment variable is set in Netlify (Project configuration → Environment variables):
  *
- *   PUBLIC_GTM_ID                  e.g. GTM-XXXXXXX  (preferred: manage GA4 and conversions in GTM)
+ *   PUBLIC_GTM_ID                  e.g. GTM-XXXXXXX  (manage GA4 and conversions in GTM)
  *   PUBLIC_GA4_ID                  e.g. G-XXXXXXXXXX (used only when PUBLIC_GTM_ID is not set)
  *   PUBLIC_GOOGLE_SITE_VERIFICATION  Search Console "HTML tag" content value
  *   PUBLIC_BING_SITE_VERIFICATION    Bing Webmaster Tools msvalidate.01 content value
  *
- * Conversion events pushed to window.dataLayer (see src/scripts/track.ts):
+ * Consent: GTM or GA4 loads only after the visitor clicks Accept on the cookie banner.
+ * The choice is stored in localStorage ("gaa-consent" = granted | denied). The footer
+ * "Cookie settings" button (any element with [data-cookie-settings]) reopens the banner.
+ *
+ * Conversion events (see src/scripts/track.ts) are sent only after consent:
  *   contact_form_submit, generate_lead (thank-you page), scope_check_complete, readiness_check_complete
  */
 interface Props { part?: 'head' | 'body' }
@@ -20,28 +24,95 @@ const BING = import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string | undefined
 const valid = (v?: string, re?: RegExp) => !!v && (!re || re.test(v));
 const gtm = valid(GTM, /^GTM-[A-Z0-9]+$/) ? GTM : undefined;
 const ga4 = !gtm && valid(GA4, /^G-[A-Z0-9]+$/) ? GA4 : undefined;
+const enabled = !!(gtm || ga4);
 ---
 {part === 'head' && (
   <>
     {GSC && <meta name="google-site-verification" content={GSC} />}
     {BING && <meta name="msvalidate.01" content={BING} />}
     <script is:inline>window.dataLayer = window.dataLayer || [];</script>
-    {gtm && (
-      <script is:inline define:vars={{ id: gtm }}>
-        (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', id);
+    {enabled && (
+      <script is:inline define:vars={{ gtm, ga4 }}>
+        (function () {
+          var KEY = 'gaa-consent';
+          var loaded = false;
+          function load() {
+            if (loaded) return; loaded = true;
+            var s = document.createElement('script'); s.async = true;
+            if (gtm) {
+              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+              s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+            } else {
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window.gtag('config', ga4, { anonymize_ip: true });
+              s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+            }
+            document.head.appendChild(s);
+          }
+          function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+          function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+          window.__gaaConsent = {
+            get: get,
+            accept: function () { set('granted'); load(); },
+            decline: function () {
+              var was = get() === 'granted';
+              set('denied');
+              if (was) location.reload();
+            },
+          };
+          if (get() === 'granted') load();
+        })();
       </script>
     )}
-    {ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
-    {ga4 && (
-      <script is:inline define:vars={{ id: ga4 }}>
-        function gtag(){ dataLayer.push(arguments); }
-        window.gtag = gtag; gtag('js', new Date()); gtag('config', id);
-      </script>
-    )}
+  </>
+)}
+{part === 'body' && enabled && (
+  <>
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+      <p>We use Google Analytics cookies to understand how visitors use this site. Nothing is tracked unless you accept. <a href="/privacy/#cookies">Privacy</a></p>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn cookie-decline" data-cookie="decline">Decline</button>
+        <button type="button" class="cookie-btn cookie-accept" data-cookie="accept">Accept</button>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var c = window.__gaaConsent; var b = document.getElementById('cookie-banner');
+        if (!c || !b) return;
+        function show() { b.hidden = false; }
+        function hide() { b.hidden = true; }
+        if (!c.get()) show();
+        b.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-cookie]'); if (!t) return;
+          if (t.getAttribute('data-cookie') === 'accept') c.accept(); else c.decline();
+          hide();
+        });
+        document.addEventListener('click', function (e) {
+          var s = e.target.closest('[data-cookie-settings]'); if (!s) return;
+          e.preventDefault(); show(); var a = b.querySelector('.cookie-accept'); if (a) a.focus();
+        });
+        function reveal() { document.querySelectorAll('[data-cookie-settings]').forEach(function (el) { el.hidden = false; }); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+      })();
+    </script>
   </>
 )}
 {part === 'body' && gtm && (
   <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 )}
+
+<style is:global>
+  .cookie-banner { position: fixed; left: 16px; bottom: 16px; z-index: 1000; max-width: 380px; padding: 18px 20px; background: var(--deep, #071b2a); color: var(--on-dark, #c9dae4); border: 1px solid #304858; border-radius: 14px; box-shadow: 0 18px 40px rgba(7, 27, 42, .35); font-size: var(--fs-sm, .9375rem); line-height: 1.5; }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner p { margin: 0 0 14px; }
+  .cookie-banner a { color: var(--mint, #5cf4d0); }
+  .cookie-actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .cookie-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--mint, #5cf4d0); }
+  .cookie-decline { background: transparent; color: #fff; border-color: #5a7385; }
+  .cookie-accept { background: var(--mint, #5cf4d0); color: var(--deep, #071b2a); }
+  .cookie-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cookie-settings-link { background: none; border: 0; padding: 0; font: inherit; color: #d0dce2; text-decoration: underline; text-decoration-color: #ffffff40; cursor: pointer; }
+  .cookie-settings-link[hidden] { display: none; }
+  @media (max-width: 520px) { .cookie-banner { left: 10px; right: 10px; bottom: 10px; max-width: none; } }
+</style>
